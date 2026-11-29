@@ -4,6 +4,11 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: "/nl/huis-laten-isoleren",
+        destination: "/isolatie",
+        permanent: true,
+      },
+      {
         source: "/nl/vloeren-legger",
         destination: "/vloeren",
         permanent: true,
