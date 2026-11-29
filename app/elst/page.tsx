@@ -10,7 +10,7 @@ import {
 export const metadata: Metadata = {
   title: "Klusbedrijf in Elst",
   description:
-    "Klusbedrijf in Elst voor renovatie, verbouwing, schilderwerk, vloeren, badkamerrenovatie, zolderrenovatie en isolatie. Vraag vrijblijvend een offerte aan.",
+    "Klusjesman of klusbedrijf in Elst gezocht? Voor renovatie, schilderwerk, badkamers, vloeren en isolatie. Vraag vrijblijvend een offerte aan.",
   alternates: {
     canonical: "https://www.krachtklusbedrijf-ms.nl/elst",
   },
