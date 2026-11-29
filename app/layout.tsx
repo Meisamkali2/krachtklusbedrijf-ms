@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   },
 
   description:
-    "M.S. Kracht Klusbedrijf is gespecialiseerd in renovatie, schilderwerk, vloeren, badkamer renovatie, isolatie en complete verbouwingen in Elst, Arnhem, Nijmegen en omgeving.",
+    "Klusbedrijf in Elst, Arnhem en Nijmegen voor renovatie, schilderwerk, badkamers, vloeren en isolatie. Vraag vrijblijvend een offerte aan.",
 
   keywords: [
     "klusbedrijf Elst",
