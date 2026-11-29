@@ -20,6 +20,7 @@ export default function Contact() {
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
+    if (loading) return;
     setLoading(true);
     setStatus("");
     setSuccess(false);
@@ -309,6 +310,8 @@ export default function Contact() {
                 />
               </div>
 
+              <p className="text-sm leading-6 text-slate-300">Uw gegevens worden gebruikt om uw aanvraag te behandelen. Lees ons <a href="/cookies" className="underline">privacybeleid</a>.</p>
+
               {/* SUBMIT */}
               <button
                 type="submit"
@@ -340,7 +343,10 @@ export default function Contact() {
 
                     </>
                   ) : (
-                    <p>{status}</p>
+                    <>
+                      <p>{status}</p>
+                      <p className="mt-3">Lukt het niet? <a className="underline" href="tel:+31643680281">Bel ons</a> of <a className="underline" href="https://wa.me/31643680281">stuur een WhatsApp-bericht</a>.</p>
+                    </>
                   )}
                 </div>
               )}
