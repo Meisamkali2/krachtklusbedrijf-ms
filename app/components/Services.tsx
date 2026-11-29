@@ -24,8 +24,8 @@ const services = [
     title: "Elektra",
     icon: Zap,
     text: "Elektrische installaties, uitbreidingen en werkzaamheden voor renovatie en verbouwing.",
-    href: "/#contact",
-    linkLabel: "Vraag een offerte aan",
+    href: "/elektra",
+    linkLabel: "Bekijk dienst",
   },
   {
     title: "Isolatie",
