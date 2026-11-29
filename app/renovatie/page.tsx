@@ -8,9 +8,9 @@ import {
 import ServiceLayout from "../components/services/ServiceLayout";
 
 export const metadata: Metadata = {
-  title: "Renovatie in Elst | Woningrenovatie & Verbouwing",
+  title: "Renovatie en verbouwing in Elst",
   description:
-    "Renovatie en verbouwing in Elst en omgeving. M.S. Kracht Klusbedrijf helpt met woningrenovatie en verschillende werkzaamheden binnen één project.",
+    "Uw woning renoveren of verbouwen in Elst en omgeving? Bespreek uw plannen met M.S. Kracht Klusbedrijf en vraag vrijblijvend een offerte aan.",
   alternates: {
     canonical: "https://www.krachtklusbedrijf-ms.nl/renovatie",
   },
