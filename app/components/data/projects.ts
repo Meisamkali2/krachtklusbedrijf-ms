@@ -98,7 +98,7 @@ export const projects = [
       "Vloer Leggen in Arnhem | M.S. Kracht Klusbedrijf",
 
     seoDescription:
-      "Bekijk dit vloerproject inclusief voor- en na foto's.",
+      "Bekijk de voor- en nafoto’s van dit vloerproject van M.S. Kracht Klusbedrijf. Plannen voor een nieuwe vloer? Vraag vrijblijvend een offerte aan.",
 
     duration: "4 dagen",
 
@@ -139,7 +139,7 @@ export const projects = [
       "Zolder Renovatie in Nijmegen | M.S. Kracht Klusbedrijf",
 
     seoDescription:
-      "Bekijk deze complete zolderrenovatie inclusief foto's voor en na.",
+      "Bekijk de voor- en nafoto’s van deze complete zolderrenovatie. Wilt u uw eigen zolder vernieuwen? Vraag vrijblijvend een offerte aan.",
 
     duration: "2 weken",
 
