@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "badkamer-renovatie",
     "vloeren",
     "isolatie",
+    "elektra",
     "zolder-renovatie",
   ];
 
@@ -26,6 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages = [
     "",
     "projecten",
+    "cookies",
   ];
 
   const servicePages = services.map((service) => ({

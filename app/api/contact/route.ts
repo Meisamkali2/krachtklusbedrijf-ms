@@ -141,11 +141,8 @@ export async function POST(request: Request) {
     /*
      * If the main business email fails, the request is considered failed.
      */
-    if (!businessEmailResponse.ok) {
-      console.error(
-        "Resend business email error:",
-        businessEmailResult
-      );
+    if (!businessEmailResponse.ok || !businessEmailResult.id) {
+      console.error("Resend business email error:", businessEmailResponse.status);
 
       return NextResponse.json(
         {
