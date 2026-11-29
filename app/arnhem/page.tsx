@@ -9,7 +9,7 @@ import {
 export const metadata: Metadata = {
   title: "Klusbedrijf in Arnhem",
   description:
-    "Klusbedrijf in Arnhem voor renovatie, verbouwing, schilderwerk, vloeren, badkamerrenovatie, zolderrenovatie en isolatie. Vraag vrijblijvend een offerte aan.",
+    "Uw woning in Arnhem verbouwen of opknappen? Vanuit Elst helpen wij met renovatie, badkamers, schilderwerk en vloeren. Vraag vrijblijvend een offerte aan.",
   alternates: {
     canonical: "https://www.krachtklusbedrijf-ms.nl/arnhem",
   },
