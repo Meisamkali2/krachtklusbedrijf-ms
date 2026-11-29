@@ -81,6 +81,13 @@ export default function Footer() {
               </Link>
 
               <Link
+                href="/elektra"
+                className="transition hover:text-white"
+              >
+                Elektra
+              </Link>
+
+              <Link
                 href="/#contact"
                 className="transition hover:text-white"
               >
