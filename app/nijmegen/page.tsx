@@ -9,7 +9,7 @@ import {
 export const metadata: Metadata = {
   title: "Klusbedrijf in Nijmegen",
   description:
-    "Klusbedrijf in Nijmegen voor renovatie, verbouwing, schilderwerk, vloeren, badkamerrenovatie, zolderrenovatie en isolatie. Vraag vrijblijvend een offerte aan.",
+    "Plannen voor een nieuwe badkamer, vloer of woningrenovatie in Nijmegen? Bekijk ons werk en vraag vrijblijvend een offerte aan bij M.S. Kracht Klusbedrijf.",
   alternates: {
     canonical: "https://www.krachtklusbedrijf-ms.nl/nijmegen",
   },
