@@ -99,123 +99,8 @@ export default function Contact() {
         </div>
 
         <div className="grid gap-14 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
-          {/* LEFT */}
-          <div className="order-2 space-y-8">
-            {/* PHONE */}
-            <div className="rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur">
-              <a
-                href="tel:+31643680281"
-                className="group flex items-start gap-5"
-              >
-                <Phone
-                  size={34}
-                  className="text-blue-400 transition group-hover:scale-110"
-                />
-
-                <div>
-                  <h3 className="text-xl font-bold group-hover:text-blue-300">
-                    Telefoon
-                  </h3>
-
-                  <p className="mt-2 text-slate-300 group-hover:text-white">
-                    +31 6 43680281
-                  </p>
-                </div>
-              </a>
-            </div>
-
-            {/* EMAIL */}
-            <div className="rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur">
-              <a
-                href="mailto:info@krachtklusbedrijf-ms.nl"
-                className="group flex items-start gap-5"
-              >
-                <Mail
-                  size={34}
-                  className="text-blue-400 transition group-hover:scale-110"
-                />
-
-                <div>
-                  <h3 className="text-xl font-bold group-hover:text-blue-300">
-                    E-mail
-                  </h3>
-
-                  <p className="mt-2 break-all text-slate-300 group-hover:text-white">
-                    info@krachtklusbedrijf-ms.nl
-                  </p>
-                </div>
-              </a>
-            </div>
-
-            {/* ADDRESS */}
-            <div className="rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur">
-              <div className="flex items-start gap-5">
-                <MapPin size={34} className="text-blue-400" />
-
-                <div>
-                  <h3 className="text-xl font-bold">
-                    Bedrijfsadres
-                  </h3>
-
-                  <p className="mt-3 leading-8 text-slate-300">
-                    Koningin Wilhelminastraat 73
-                    <br />
-                    6661 VW Elst (GLD)
-                    <br />
-                    Nederland
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* OPENING HOURS */}
-            <div className="rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur">
-              <div className="flex items-start gap-5">
-                <Clock size={34} className="text-blue-400" />
-
-                <div>
-                  <h3 className="text-xl font-bold">
-                    Openingstijden
-                  </h3>
-
-                  <p className="mt-3 leading-8 text-slate-300">
-                    Maandag - Vrijdag
-                    <br />
-                    05:00 - 17:00
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* MAP */}
-            <div className="overflow-hidden rounded-3xl border border-white/10 bg-white/5 shadow-xl">
-              <GoogleMapEmbed />
-            </div>
-
-            {/* QUICK ACTIONS */}
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <a
-                href="https://maps.google.com/?q=Koningin+Wilhelminastraat+73,+6661+VW+Elst"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center gap-3 rounded-xl bg-blue-600 px-6 py-4 font-bold transition hover:-translate-y-1 hover:bg-blue-700"
-              >
-                <Navigation size={22} />
-                Route plannen
-              </a>
-
-              <a
-                href="tel:+31643680281"
-                className="flex items-center justify-center gap-3 rounded-xl border border-white px-6 py-4 font-bold transition hover:-translate-y-1 hover:bg-white hover:text-slate-900"
-              >
-                <Phone size={22} />
-                Bel direct
-              </a>
-            </div>
-          </div>
-
-          {/* RIGHT - FORM */}
-          <div className="order-1 rounded-3xl border border-white/10 bg-white/5 p-5 shadow-xl backdrop-blur sm:p-8 md:p-10">
+          {/* QUOTE FORM */}
+          <div className="rounded-3xl border border-white/10 bg-white/5 p-5 shadow-xl backdrop-blur sm:p-8 md:p-10">
             <div className="mb-8">
               <h3 className="text-2xl font-bold">
                 Uw klus en contactgegevens
@@ -368,6 +253,121 @@ export default function Contact() {
               >
                 <MessageCircle size={22} />
                 Chat via WhatsApp
+              </a>
+            </div>
+          </div>
+
+          {/* CONTACT OPTIONS */}
+          <div className="space-y-8">
+            {/* PHONE */}
+            <div className="rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur">
+              <a
+                href="tel:+31643680281"
+                className="group flex items-start gap-5"
+              >
+                <Phone
+                  size={34}
+                  className="text-blue-400 transition group-hover:scale-110"
+                />
+
+                <div>
+                  <h3 className="text-xl font-bold group-hover:text-blue-300">
+                    Telefoon
+                  </h3>
+
+                  <p className="mt-2 text-slate-300 group-hover:text-white">
+                    +31 6 43680281
+                  </p>
+                </div>
+              </a>
+            </div>
+
+            {/* EMAIL */}
+            <div className="rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur">
+              <a
+                href="mailto:info@krachtklusbedrijf-ms.nl"
+                className="group flex items-start gap-5"
+              >
+                <Mail
+                  size={34}
+                  className="text-blue-400 transition group-hover:scale-110"
+                />
+
+                <div>
+                  <h3 className="text-xl font-bold group-hover:text-blue-300">
+                    E-mail
+                  </h3>
+
+                  <p className="mt-2 break-all text-slate-300 group-hover:text-white">
+                    info@krachtklusbedrijf-ms.nl
+                  </p>
+                </div>
+              </a>
+            </div>
+
+            {/* ADDRESS */}
+            <div className="rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur">
+              <div className="flex items-start gap-5">
+                <MapPin size={34} className="text-blue-400" />
+
+                <div>
+                  <h3 className="text-xl font-bold">
+                    Bedrijfsadres
+                  </h3>
+
+                  <p className="mt-3 leading-8 text-slate-300">
+                    Koningin Wilhelminastraat 73
+                    <br />
+                    6661 VW Elst (GLD)
+                    <br />
+                    Nederland
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* OPENING HOURS */}
+            <div className="rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur">
+              <div className="flex items-start gap-5">
+                <Clock size={34} className="text-blue-400" />
+
+                <div>
+                  <h3 className="text-xl font-bold">
+                    Openingstijden
+                  </h3>
+
+                  <p className="mt-3 leading-8 text-slate-300">
+                    Maandag - Vrijdag
+                    <br />
+                    05:00 - 17:00
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* MAP */}
+            <div className="overflow-hidden rounded-3xl border border-white/10 bg-white/5 shadow-xl">
+              <GoogleMapEmbed />
+            </div>
+
+            {/* QUICK ACTIONS */}
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <a
+                href="https://maps.google.com/?q=Koningin+Wilhelminastraat+73,+6661+VW+Elst"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-3 rounded-xl bg-blue-600 px-6 py-4 font-bold transition hover:-translate-y-1 hover:bg-blue-700"
+              >
+                <Navigation size={22} />
+                Route plannen
+              </a>
+
+              <a
+                href="tel:+31643680281"
+                className="flex items-center justify-center gap-3 rounded-xl border border-white px-6 py-4 font-bold transition hover:-translate-y-1 hover:bg-white hover:text-slate-900"
+              >
+                <Phone size={22} />
+                Bel direct
               </a>
             </div>
           </div>
