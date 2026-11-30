@@ -85,18 +85,9 @@ export default function RenovatiePage() {
       serviceUrl="https://www.krachtklusbedrijf-ms.nl/renovatie"
     >
       {/* Intro */}
-      <section className="bg-white py-20 md:py-24">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-6 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
-          <Image
-            src="/renovatie-werk.webp"
-            alt="Medewerker van M.S. Kracht Klusbedrijf aan het werk aan een plafond"
-            width={723}
-            height={960}
-            sizes="(min-width: 430px) 384px, calc(100vw - 48px)"
-            className="mx-auto h-auto w-full max-w-sm rounded-3xl order-last lg:order-first"
-          />
-
-          <div>
+      <section className="bg-white py-14 md:py-24">
+        <div className="mx-auto grid max-w-6xl gap-7 px-6 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-x-16 lg:gap-y-8">
+          <div className="lg:col-start-2 lg:row-start-1 lg:self-end">
             <p className="font-semibold uppercase tracking-[4px] text-blue-600">
               Renovatie in Elst
             </p>
@@ -104,8 +95,19 @@ export default function RenovatiePage() {
             <h2 className="mt-4 text-4xl font-black text-slate-900 md:text-5xl">
               Uw woning renoveren of verbouwen
             </h2>
+          </div>
 
-            <div className="mt-8 space-y-6 text-lg leading-8 text-slate-600">
+          <Image
+            src="/renovatie-werk.webp"
+            alt="Medewerker van M.S. Kracht Klusbedrijf aan het werk aan een plafond"
+            width={723}
+            height={960}
+            sizes="(min-width: 1024px) 384px, (min-width: 352px) 304px, calc(100vw - 48px)"
+            className="mx-auto aspect-[4/5] w-full max-w-[304px] rounded-2xl object-cover object-[center_35%] lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:aspect-auto lg:h-auto lg:max-w-sm lg:self-center lg:rounded-3xl"
+          />
+
+          <div className="lg:col-start-2 lg:row-start-2">
+            <div className="space-y-6 text-lg leading-8 text-slate-600">
               <p>
                 Een renovatie kan bestaan uit het vernieuwen van één ruimte
                 of uit meerdere werkzaamheden binnen dezelfde verbouwing.
