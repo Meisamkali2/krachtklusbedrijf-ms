@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -85,8 +86,17 @@ export default function RenovatiePage() {
     >
       {/* Intro */}
       <section className="bg-white py-20 md:py-24">
-        <div className="mx-auto max-w-5xl px-6">
-          <div className="max-w-4xl">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-6 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
+          <Image
+            src="/renovatie-werk.webp"
+            alt="Medewerker van M.S. Kracht Klusbedrijf aan het werk aan een plafond"
+            width={723}
+            height={960}
+            sizes="(min-width: 430px) 384px, calc(100vw - 48px)"
+            className="mx-auto h-auto w-full max-w-sm rounded-3xl order-last lg:order-first"
+          />
+
+          <div>
             <p className="font-semibold uppercase tracking-[4px] text-blue-600">
               Renovatie in Elst
             </p>
