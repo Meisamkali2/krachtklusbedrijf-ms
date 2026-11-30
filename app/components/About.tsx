@@ -76,81 +76,94 @@ export default function About() {
           </Link>
         </div>
 
-        <div className="rounded-3xl bg-blue-950 p-8 text-white shadow-2xl md:p-10 lg:col-span-2 lg:row-start-3">
-          <p className="text-sm font-semibold uppercase tracking-[3px] text-blue-300">
-            Onze aanpak
-          </p>
+        <div className="grid gap-6 rounded-3xl bg-blue-950 p-6 text-white shadow-2xl sm:p-8 lg:col-span-2 lg:row-start-3 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)] lg:gap-x-12 lg:p-10">
+          <div className="lg:col-start-1 lg:row-start-1">
+            <p className="text-sm font-semibold uppercase tracking-[3px] text-blue-300">
+              Onze aanpak
+            </p>
 
-          <h3 className="mt-4 text-3xl font-black md:text-4xl">
-            Van aanvraag tot oplevering
-          </h3>
-
-          <p className="mt-6 leading-8 text-blue-100">
-            Ieder project begint met uw wensen. We bespreken wat u wilt
-            laten uitvoeren, bekijken de werkzaamheden en maken duidelijke
-            afspraken over het project.
-          </p>
-
-          <div className="mt-10 space-y-6">
-            <div className="border-b border-white/10 pb-6">
-              <div className="flex items-center gap-3">
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-600 font-bold">
-                  1
-                </span>
-
-                <h4 className="text-xl font-bold">
-                  Uw wensen bespreken
-                </h4>
-              </div>
-
-              <p className="mt-3 pl-12 leading-7 text-blue-100">
-                Vertel ons wat u wilt laten renoveren, verbouwen of
-                verbeteren.
-              </p>
-            </div>
-
-            <div className="border-b border-white/10 pb-6">
-              <div className="flex items-center gap-3">
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-600 font-bold">
-                  2
-                </span>
-
-                <h4 className="text-xl font-bold">
-                  Werkzaamheden afstemmen
-                </h4>
-              </div>
-
-              <p className="mt-3 pl-12 leading-7 text-blue-100">
-                We bespreken de werkzaamheden en maken duidelijke afspraken
-                over de uitvoering.
-              </p>
-            </div>
-
-            <div>
-              <div className="flex items-center gap-3">
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-600 font-bold">
-                  3
-                </span>
-
-                <h4 className="text-xl font-bold">
-                  Nette uitvoering
-                </h4>
-              </div>
-
-              <p className="mt-3 pl-12 leading-7 text-blue-100">
-                Na de werkzaamheden zorgen we voor een verzorgde afronding
-                van het project.
-              </p>
-            </div>
+            <h3 className="mt-4 text-3xl font-black md:text-4xl">
+              Van aanvraag tot oplevering
+            </h3>
           </div>
 
-          <Link
-            href="#contact"
-            className="mt-10 inline-flex w-full items-center justify-center gap-3 rounded-xl bg-white px-6 py-4 font-bold text-blue-950 transition hover:bg-blue-50"
-          >
-            Bespreek uw project
-            <ArrowRight size={20} />
-          </Link>
+          <Image
+            src="/renovatie-werk.webp"
+            alt="Medewerker van M.S. Kracht Klusbedrijf aan het werk aan een plafond"
+            width={723}
+            height={960}
+            sizes="(min-width: 1024px) 352px, (min-width: 416px) 320px, calc(100vw - 96px)"
+            className="mx-auto aspect-[4/5] w-full max-w-[320px] rounded-2xl object-cover object-[center_35%] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:max-w-[352px] lg:self-center"
+          />
+
+          <div className="lg:col-start-1 lg:row-start-2">
+            <p className="leading-8 text-blue-100">
+              Ieder project begint met uw wensen. We bespreken wat u wilt
+              laten uitvoeren, bekijken de werkzaamheden en maken duidelijke
+              afspraken over het project.
+            </p>
+
+            <div className="mt-10 space-y-6">
+              <div className="border-b border-white/10 pb-6">
+                <div className="flex items-center gap-3">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-600 font-bold">
+                    1
+                  </span>
+
+                  <h4 className="text-xl font-bold">
+                    Uw wensen bespreken
+                  </h4>
+                </div>
+
+                <p className="mt-3 pl-12 leading-7 text-blue-100">
+                  Vertel ons wat u wilt laten renoveren, verbouwen of
+                  verbeteren.
+                </p>
+              </div>
+
+              <div className="border-b border-white/10 pb-6">
+                <div className="flex items-center gap-3">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-600 font-bold">
+                    2
+                  </span>
+
+                  <h4 className="text-xl font-bold">
+                    Werkzaamheden afstemmen
+                  </h4>
+                </div>
+
+                <p className="mt-3 pl-12 leading-7 text-blue-100">
+                  We bespreken de werkzaamheden en maken duidelijke afspraken
+                  over de uitvoering.
+                </p>
+              </div>
+
+              <div>
+                <div className="flex items-center gap-3">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-600 font-bold">
+                    3
+                  </span>
+
+                  <h4 className="text-xl font-bold">
+                    Nette uitvoering
+                  </h4>
+                </div>
+
+                <p className="mt-3 pl-12 leading-7 text-blue-100">
+                  Na de werkzaamheden zorgen we voor een verzorgde afronding
+                  van het project.
+                </p>
+              </div>
+            </div>
+
+            <Link
+              href="#contact"
+              className="mt-10 inline-flex w-full items-center justify-center gap-3 rounded-xl bg-white px-6 py-4 font-bold text-blue-950 transition hover:bg-blue-50"
+            >
+              Bespreek uw project
+              <ArrowRight size={20} />
+            </Link>
+          </div>
         </div>
       </div>
     </section>
