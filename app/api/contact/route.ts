@@ -2,7 +2,11 @@ import { NextResponse } from "next/server";
 
 export async function POST(request: Request) {
   try {
-    const body = await request.json();
+    const isMultipart = request.headers.get("content-type")?.startsWith("multipart/form-data");
+    const form = isMultipart ? await request.formData() : null;
+    const body = form
+      ? Object.fromEntries(["name", "email", "phone", "message"].map((key) => [key, form.get(key)]))
+      : await request.json();
 
     const name = String(body.name || "").trim();
     const email = String(body.email || "").trim();
@@ -31,6 +35,34 @@ export async function POST(request: Request) {
         },
         { status: 400 }
       );
+    }
+
+    const photos = (form?.getAll("photos") ?? []).filter(
+      (entry): entry is File => typeof entry !== "string" && entry.size > 0
+    );
+
+    if (photos.length > 3 || photos.reduce((total, photo) => total + photo.size, 0) > 4_000_000) {
+      return NextResponse.json(
+        { success: false, message: "Kies maximaal 3 foto's van samen maximaal 4 MB." },
+        { status: 400 }
+      );
+    }
+
+    const attachments = [];
+    for (const [index, photo] of photos.entries()) {
+      const bytes = Buffer.from(await photo.arrayBuffer());
+      const extension = projectPhotoExtension(bytes);
+      if (!extension) {
+        return NextResponse.json(
+          { success: false, message: "Gebruik alleen JPG-, PNG- of WebP-foto's." },
+          { status: 400 }
+        );
+      }
+
+      attachments.push({
+        filename: `projectfoto-${index + 1}.${extension}`,
+        content: bytes.toString("base64"),
+      });
     }
 
     const apiKey = process.env.RESEND_API_KEY;
@@ -62,6 +94,7 @@ export async function POST(request: Request) {
           from: "M.S. Kracht Klusbedrijf <info@krachtklusbedrijf-ms.nl>",
           to: ["info@krachtklusbedrijf-ms.nl"],
           reply_to: email,
+          ...(attachments.length > 0 ? { attachments } : {}),
           subject: `Nieuwe offerte aanvraag van ${name}`,
           html: `
             <div style="font-family: Arial, sans-serif; line-height: 1.7; color: #1e293b; max-width: 700px; margin: 0 auto;">
@@ -321,4 +354,18 @@ function escapeHtml(value: string) {
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#039;");
+}
+
+function projectPhotoExtension(bytes: Buffer) {
+  if (bytes.subarray(0, 3).equals(Buffer.from([0xff, 0xd8, 0xff]))) {
+    return "jpg";
+  }
+  if (bytes.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))) {
+    return "png";
+  }
+  if (bytes.toString("ascii", 0, 4) === "RIFF" && bytes.toString("ascii", 8, 12) === "WEBP") {
+    return "webp";
+  }
+
+  return null;
 }
