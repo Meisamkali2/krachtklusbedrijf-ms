@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { CheckCircle, ArrowRight } from "lucide-react";
 
@@ -65,8 +66,16 @@ export default function About() {
           </Link>
         </div>
 
-        {/* Right */}
-        <div className="rounded-3xl bg-blue-950 p-8 text-white shadow-2xl md:p-10">
+        <Image
+          src="/bedrijf-portret.webp"
+          alt="Medewerker van M.S. Kracht Klusbedrijf in bedrijfskleding"
+          width={768}
+          height={960}
+          sizes="(min-width: 430px) 384px, calc(100vw - 48px)"
+          className="mx-auto h-auto w-full max-w-sm rounded-3xl"
+        />
+
+        <div className="rounded-3xl bg-blue-950 p-8 text-white shadow-2xl md:p-10 lg:col-span-2">
           <p className="text-sm font-semibold uppercase tracking-[3px] text-blue-300">
             Onze aanpak
           </p>
