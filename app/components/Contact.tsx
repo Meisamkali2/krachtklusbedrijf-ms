@@ -79,7 +79,7 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="scroll-mt-24 bg-gradient-to-b from-slate-900 to-slate-950 py-24 text-white"
+      className="scroll-mt-24 bg-gradient-to-b from-slate-900 to-slate-950 py-14 text-white md:py-24"
     >
       <div className="mx-auto max-w-7xl px-6">
         {/* HEADER */}
@@ -93,14 +93,14 @@ export default function Contact() {
           </h2>
 
           <p className="mx-auto mt-6 max-w-3xl text-lg leading-8 text-slate-300">
-            Vertel ons kort wat u wilt laten uitvoeren. M.S. Kracht
-            Klusbedrijf bekijkt uw aanvraag en neemt daarna contact met u op.
+            Beschrijf uw klus in een paar zinnen. We nemen contact met u op om de
+            mogelijkheden en de volgende stap te bespreken.
           </p>
         </div>
 
-        <div className="grid gap-14 lg:grid-cols-2">
+        <div className="grid gap-14 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
           {/* LEFT */}
-          <div className="order-2 space-y-8 lg:order-1">
+          <div className="order-2 space-y-8">
             {/* PHONE */}
             <div className="rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur">
               <a
@@ -215,20 +215,41 @@ export default function Contact() {
           </div>
 
           {/* RIGHT - FORM */}
-          <div className="order-1 rounded-3xl border border-white/10 bg-white/5 p-5 shadow-xl backdrop-blur sm:p-8 lg:order-2 md:p-10">
+          <div className="order-1 rounded-3xl border border-white/10 bg-white/5 p-5 shadow-xl backdrop-blur sm:p-8 md:p-10">
             <div className="mb-8">
               <h3 className="text-2xl font-bold">
-                Vertel ons over uw project
+                Uw klus en contactgegevens
               </h3>
 
               <p className="mt-3 leading-7 text-slate-300">
-                U hoeft uw aanvraag niet uitgebreid te omschrijven. Vertel
-                kort wat u wilt laten uitvoeren en waar het project zich
-                bevindt.
+                Een korte omschrijving is genoeg om te beginnen.
               </p>
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-6">
+              {/* MESSAGE */}
+              <div>
+                <label
+                  htmlFor="contact-message"
+                  className="mb-2 block text-sm font-semibold text-slate-200"
+                >
+                  Beschrijf uw klus of renovatie
+                </label>
+
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  rows={4}
+                  aria-describedby="contact-message-hint"
+                  required
+                  className="w-full resize-y rounded-xl border border-slate-700 bg-slate-800 p-4 text-white placeholder:text-slate-400 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+                />
+                <p id="contact-message-hint" className="mt-2 text-sm text-slate-300">
+                  Noem het soort klus, de plaats en eventueel wanneer u wilt beginnen.
+                  Bijvoorbeeld: badkamer renoveren in Elst, dit voorjaar.
+                </p>
+              </div>
+
               {/* NAME */}
               <div>
                 <label
@@ -291,25 +312,6 @@ export default function Contact() {
                 />
               </div>
 
-              {/* MESSAGE */}
-              <div>
-                <label
-                  htmlFor="contact-message"
-                  className="mb-2 block text-sm font-semibold text-slate-200"
-                >
-                  Beschrijf uw klus of renovatie
-                </label>
-
-                <textarea
-                  id="contact-message"
-                  name="message"
-                  rows={4}
-                  placeholder="Bijvoorbeeld: Ik wil mijn badkamer renoveren in Elst..."
-                  required
-                  className="w-full resize-y rounded-xl border border-slate-700 bg-slate-800 p-4 text-white placeholder:text-slate-400 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
-                />
-              </div>
-
               <p className="text-sm leading-6 text-slate-300">Uw gegevens worden gebruikt om uw aanvraag te behandelen. Lees ons <a href="/cookies" className="underline">privacybeleid</a>.</p>
 
               {/* SUBMIT */}
@@ -320,7 +322,7 @@ export default function Contact() {
               >
                 {loading
                   ? "Aanvraag verzenden..."
-                  : "Verstuur mijn offerteaanvraag"}
+                  : "Vraag mijn vrijblijvende offerte aan"}
               </button>
 
               {/* STATUS */}
