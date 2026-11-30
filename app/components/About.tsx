@@ -11,10 +11,9 @@ const points = [
 
 export default function About() {
   return (
-    <section id="over-ons" className="bg-white py-24">
-      <div className="mx-auto grid max-w-7xl gap-16 px-6 lg:grid-cols-2 lg:items-center">
-        {/* Left */}
-        <div>
+    <section id="over-ons" className="bg-white py-14 md:py-24">
+      <div className="mx-auto grid max-w-7xl gap-8 px-6 lg:grid-cols-2 lg:gap-x-16 lg:gap-y-8">
+        <div className="lg:col-start-1 lg:row-start-1 lg:self-end">
           <p className="font-semibold uppercase tracking-[4px] text-blue-600">
             Over M.S. Kracht Klusbedrijf
           </p>
@@ -22,8 +21,19 @@ export default function About() {
           <h2 className="mt-5 text-4xl font-black text-slate-900 md:text-5xl">
             Uw klusbedrijf voor renovatie en verbouwing in Elst
           </h2>
+        </div>
 
-          <p className="mt-8 text-lg leading-8 text-slate-600">
+        <Image
+          src="/bedrijf-portret.webp"
+          alt="Medewerker van M.S. Kracht Klusbedrijf in bedrijfskleding"
+          width={768}
+          height={960}
+          sizes="(min-width: 1024px) 384px, (min-width: 320px) 272px, calc(100vw - 48px)"
+          className="mx-auto aspect-[4/5] w-full max-w-[272px] rounded-2xl object-cover lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:h-auto lg:max-w-sm lg:self-center lg:rounded-3xl"
+        />
+
+        <div className="lg:col-start-1 lg:row-start-2">
+          <p className="text-lg leading-8 text-slate-600">
             M.S. Kracht Klusbedrijf is gevestigd in Elst en voert
             verschillende werkzaamheden uit voor woningen en andere
             panden. Van renovatie en schilderwerk tot vloeren,
@@ -66,16 +76,7 @@ export default function About() {
           </Link>
         </div>
 
-        <Image
-          src="/bedrijf-portret.webp"
-          alt="Medewerker van M.S. Kracht Klusbedrijf in bedrijfskleding"
-          width={768}
-          height={960}
-          sizes="(min-width: 430px) 384px, calc(100vw - 48px)"
-          className="mx-auto h-auto w-full max-w-sm rounded-3xl"
-        />
-
-        <div className="rounded-3xl bg-blue-950 p-8 text-white shadow-2xl md:p-10 lg:col-span-2">
+        <div className="rounded-3xl bg-blue-950 p-8 text-white shadow-2xl md:p-10 lg:col-span-2 lg:row-start-3">
           <p className="text-sm font-semibold uppercase tracking-[3px] text-blue-300">
             Onze aanpak
           </p>
