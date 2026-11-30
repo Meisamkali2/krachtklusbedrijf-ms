@@ -28,20 +28,19 @@ export default function Contact() {
     const form = event.currentTarget;
     const formData = new FormData(form);
 
-    const data = {
-      name: String(formData.get("name") || ""),
-      email: String(formData.get("email") || ""),
-      phone: String(formData.get("phone") || ""),
-      message: String(formData.get("message") || ""),
-    };
-
     try {
+      const photos = formData.getAll("photos").filter(
+        (entry): entry is File => typeof entry !== "string" && entry.size > 0
+      );
+
+      if (photos.length > 3 || photos.reduce((total, photo) => total + photo.size, 0) > 4_000_000) {
+        setStatus("Kies maximaal 3 foto's van samen maximaal 4 MB.");
+        return;
+      }
+
       const response = await fetch("/api/contact", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(data),
+        body: formData,
       });
 
       const result = await response.json();
@@ -195,6 +194,24 @@ export default function Contact() {
                   autoComplete="tel"
                   className="w-full rounded-xl border border-slate-700 bg-slate-800 p-4 text-white placeholder:text-slate-400 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
                 />
+              </div>
+
+              <div>
+                <label htmlFor="contact-photos" className="mb-2 block text-sm font-semibold text-slate-200">
+                  Projectfoto’s <span className="font-normal text-slate-400">(optioneel)</span>
+                </label>
+                <input
+                  id="contact-photos"
+                  name="photos"
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"
+                  multiple
+                  aria-describedby="contact-photos-hint"
+                  className="block w-full rounded-xl border border-slate-700 bg-slate-800 p-3 text-sm text-slate-200 file:mr-3 file:rounded-lg file:border-0 file:bg-slate-700 file:px-3 file:py-2 file:text-white"
+                />
+                <p id="contact-photos-hint" className="mt-2 text-sm text-slate-300">
+                  Maximaal 3 foto’s, samen maximaal 4 MB. Gebruik JPG, PNG of WebP.
+                </p>
               </div>
 
               <p className="text-sm leading-6 text-slate-300">Uw gegevens worden gebruikt om uw aanvraag te behandelen. Lees ons <a href="/cookies" className="underline">privacybeleid</a>.</p>

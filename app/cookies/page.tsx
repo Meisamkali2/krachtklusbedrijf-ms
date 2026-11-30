@@ -45,10 +45,10 @@ export default function CookiesPage() {
           </h2>
           <p>
             Als u het offerteformulier verstuurt, gebruiken we uw naam,
-            e-mailadres, bericht en eventueel uw telefoonnummer om uw aanvraag
+            e-mailadres, bericht en eventueel uw telefoonnummer en projectfoto’s om uw aanvraag
             te beoordelen, contact met u op te nemen en een eventuele opdracht
             voor te bereiden. De aanvraag wordt per e-mail bezorgd bij M.S.
-            Kracht Klusbedrijf. De e-mail wordt verzonden via Resend. U
+            Kracht Klusbedrijf, met eventuele foto’s als bijlage. De e-mail wordt verzonden via Resend. U
             ontvangt ook een bevestiging per e-mail; uw aanvraagtekst staat
             daarin. Deze contactgegevens worden niet naar Google Analytics
             gestuurd.
