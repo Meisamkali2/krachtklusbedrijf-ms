@@ -10,6 +10,7 @@ type Props = {
   description: string;
   serviceName: string;
   serviceUrl: string;
+  quoteDetails?: string;
   children: ReactNode;
 };
 
@@ -38,6 +39,7 @@ export default function ServiceLayout({
   description,
   serviceName,
   serviceUrl,
+  quoteDetails,
   children,
 }: Props) {
   return (
@@ -152,8 +154,9 @@ export default function ServiceLayout({
           </h2>
 
           <p className="mx-auto mt-8 max-w-3xl text-lg leading-8 text-blue-100 md:text-xl">
-            Vertel ons wat u wilt laten uitvoeren. We bekijken uw aanvraag
-            en bespreken graag de mogelijkheden voor uw woning of pand.
+            {quoteDetails
+              ? `${quoteDetails} Noem ook de plaats van het project. U kunt foto’s meesturen.`
+              : "Vertel ons wat u wilt laten uitvoeren. We bekijken uw aanvraag en bespreken de mogelijkheden."}
           </p>
 
           <div className="mt-10 flex flex-col justify-center gap-4 sm:flex-row">
