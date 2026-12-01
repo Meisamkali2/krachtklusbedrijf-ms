@@ -1,6 +1,9 @@
 export const projects = [
   {
     slug: "trap",
+    relatedServices: [
+      { href: "/schilderwerk", label: "Schilderwerk" },
+    ],
 
     title: "Trap Renovatie",
 
@@ -42,6 +45,10 @@ export const projects = [
 
   {
     slug: "uitbouw",
+    relatedServices: [
+      { href: "/renovatie", label: "Renovatie en verbouwing" },
+      { href: "/isolatie", label: "Isolatie" },
+    ],
 
     title: "Uitbouw",
 
@@ -84,6 +91,9 @@ export const projects = [
 
   {
     slug: "vloerleggen",
+    relatedServices: [
+      { href: "/vloeren", label: "Laminaat en vloeren leggen" },
+    ],
 
     title: "Vloer Leggen",
 
@@ -125,6 +135,10 @@ export const projects = [
 
   {
     slug: "zolderrenovatie",
+    relatedServices: [
+      { href: "/zolder-renovatie", label: "Zolderrenovatie" },
+      { href: "/isolatie", label: "Isolatie" },
+    ],
 
     title: "Zolder Renovatie",
 
@@ -164,6 +178,9 @@ export const projects = [
 
   {
     slug: "stucwerk-schilderwerk",
+    relatedServices: [
+      { href: "/schilderwerk", label: "Binnen- en buitenschilderwerk" },
+    ],
 
     title: "Stucwerk & Schilderwerk",
 
