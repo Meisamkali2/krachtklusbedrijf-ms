@@ -1,3 +1,8 @@
+const gelderland = {
+  "@type": "AdministrativeArea",
+  name: "Gelderland",
+};
+
 const schema = {
   "@context": "https://schema.org",
 
@@ -15,7 +20,7 @@ const schema = {
   url: "https://www.krachtklusbedrijf-ms.nl/",
 
   description:
-    "M.S. Kracht Klusbedrijf is een professioneel klus- en renovatiebedrijf uit Elst, Gelderland. Wij verzorgen renovatie, verbouwing, schilderwerk, badkamerrenovatie, vloeren, isolatie, zolderrenovatie en elektrotechnische werkzaamheden voor particulieren in Elst, Arnhem, Nijmegen, Huissen, Bemmel, Lent en Oosterbeek.",
+    "M.S. Kracht Klusbedrijf is een professioneel klus- en renovatiebedrijf uit Elst, Gelderland. Wij verzorgen renovatie, verbouwing, schilderwerk, badkamerrenovatie, vloeren, isolatie, zolderrenovatie en elektrotechnische werkzaamheden voor particulieren in heel Gelderland.",
 
   image: [
     "https://www.krachtklusbedrijf-ms.nl/images/ms-kracht-logo.png",
@@ -60,70 +65,7 @@ const schema = {
     value: "93792204",
   },
 
-  areaServed: [
-    {
-      "@type": "City",
-      name: "Elst",
-      containedInPlace: {
-        "@type": "AdministrativeArea",
-        name: "Gelderland",
-      },
-    },
-
-    {
-      "@type": "City",
-      name: "Arnhem",
-      containedInPlace: {
-        "@type": "AdministrativeArea",
-        name: "Gelderland",
-      },
-    },
-
-    {
-      "@type": "City",
-      name: "Nijmegen",
-      containedInPlace: {
-        "@type": "AdministrativeArea",
-        name: "Gelderland",
-      },
-    },
-
-    {
-      "@type": "City",
-      name: "Bemmel",
-      containedInPlace: {
-        "@type": "AdministrativeArea",
-        name: "Gelderland",
-      },
-    },
-
-    {
-      "@type": "City",
-      name: "Huissen",
-      containedInPlace: {
-        "@type": "AdministrativeArea",
-        name: "Gelderland",
-      },
-    },
-
-    {
-      "@type": "City",
-      name: "Lent",
-      containedInPlace: {
-        "@type": "AdministrativeArea",
-        name: "Gelderland",
-      },
-    },
-
-    {
-      "@type": "City",
-      name: "Oosterbeek",
-      containedInPlace: {
-        "@type": "AdministrativeArea",
-        name: "Gelderland",
-      },
-    },
-  ],
+  areaServed: gelderland,
 
   hasOfferCatalog: {
     "@type": "OfferCatalog",
@@ -137,15 +79,7 @@ const schema = {
           "@type": "Service",
           name: "Renovatie en verbouwing",
           serviceType: "Renovatie en verbouwing",
-          areaServed: [
-            "Elst",
-            "Arnhem",
-            "Nijmegen",
-            "Huissen",
-            "Bemmel",
-            "Lent",
-            "Oosterbeek",
-          ],
+          areaServed: gelderland,
         },
       },
 
@@ -155,15 +89,7 @@ const schema = {
           "@type": "Service",
           name: "Schilderwerk",
           serviceType: "Schilderwerk",
-          areaServed: [
-            "Elst",
-            "Arnhem",
-            "Nijmegen",
-            "Huissen",
-            "Bemmel",
-            "Lent",
-            "Oosterbeek",
-          ],
+          areaServed: gelderland,
         },
       },
 
@@ -173,15 +99,7 @@ const schema = {
           "@type": "Service",
           name: "Badkamerrenovatie",
           serviceType: "Badkamerrenovatie",
-          areaServed: [
-            "Elst",
-            "Arnhem",
-            "Nijmegen",
-            "Huissen",
-            "Bemmel",
-            "Lent",
-            "Oosterbeek",
-          ],
+          areaServed: gelderland,
         },
       },
 
@@ -191,15 +109,7 @@ const schema = {
           "@type": "Service",
           name: "Vloeren",
           serviceType: "Vloeren leggen en vloerafwerking",
-          areaServed: [
-            "Elst",
-            "Arnhem",
-            "Nijmegen",
-            "Huissen",
-            "Bemmel",
-            "Lent",
-            "Oosterbeek",
-          ],
+          areaServed: gelderland,
         },
       },
 
@@ -209,15 +119,7 @@ const schema = {
           "@type": "Service",
           name: "Isolatie",
           serviceType: "Isolatiewerkzaamheden",
-          areaServed: [
-            "Elst",
-            "Arnhem",
-            "Nijmegen",
-            "Huissen",
-            "Bemmel",
-            "Lent",
-            "Oosterbeek",
-          ],
+          areaServed: gelderland,
         },
       },
 
@@ -227,15 +129,7 @@ const schema = {
           "@type": "Service",
           name: "Zolderrenovatie",
           serviceType: "Zolderrenovatie",
-          areaServed: [
-            "Elst",
-            "Arnhem",
-            "Nijmegen",
-            "Huissen",
-            "Bemmel",
-            "Lent",
-            "Oosterbeek",
-          ],
+          areaServed: gelderland,
         },
       },
 
@@ -245,15 +139,7 @@ const schema = {
           "@type": "Service",
           name: "Elektrotechniek",
           serviceType: "Elektrotechnische werkzaamheden",
-          areaServed: [
-            "Elst",
-            "Arnhem",
-            "Nijmegen",
-            "Huissen",
-            "Bemmel",
-            "Lent",
-            "Oosterbeek",
-          ],
+          areaServed: gelderland,
         },
       },
     ],
