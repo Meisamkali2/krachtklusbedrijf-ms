@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CheckCircle, Phone } from "lucide-react";
 import ServiceLayout from "../components/services/ServiceLayout";
 
 export const metadata: Metadata = {
-  title: "Vloeren leggen in Elst",
+  title: "Laminaat en vloeren leggen in Elst",
   alternates: { canonical: "/vloeren" },
   description:
-    "Vloeren leggen en vernieuwen in Elst en omgeving. M.S. Kracht Klusbedrijf helpt met laminaat en andere vloerwerkzaamheden voor woningen en panden.",
+    "Laminaat laten leggen of een vloer vernieuwen in Elst en omgeving? Bekijk ons vloerproject in Arnhem en vraag vrijblijvend een offerte aan.",
 };
 
 const services = [
@@ -35,8 +36,8 @@ export default function VloerenPage() {
   return (
     <ServiceLayout
       badge="VLOEREN"
-      title="Vloeren leggen in Elst en omgeving"
-      description="M.S. Kracht Klusbedrijf helpt met het leggen en vernieuwen van vloeren voor woningen en andere panden in Elst en omliggende plaatsen."
+      title="Laminaat en vloeren leggen in Elst en omgeving"
+      description="Wilt u laminaat laten leggen of een bestaande vloer vernieuwen? M.S. Kracht Klusbedrijf bespreekt de ondergrond, voorbereiding en afwerking van uw vloerproject."
       serviceName="Vloeren"
       serviceUrl="https://www.krachtklusbedrijf-ms.nl/vloeren"
     >
@@ -49,7 +50,7 @@ export default function VloerenPage() {
             </p>
 
             <h2 className="mt-4 text-4xl font-black text-slate-900 md:text-5xl">
-              Een nieuwe vloer voor uw woning of pand
+              Laminaat laten leggen of uw vloer vernieuwen
             </h2>
 
             <div className="mt-8 space-y-6 text-lg leading-8 text-slate-600">
@@ -137,6 +138,37 @@ export default function VloerenPage() {
         </div>
       </section>
 
+      <section className="bg-white py-14 md:py-20">
+        <div className="mx-auto grid max-w-6xl items-center gap-8 px-6 md:grid-cols-2 md:gap-12">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-3xl">
+            <Image
+              src="/projecten/vloerleggen/after1.jpg"
+              alt="Afgewerkte vloer van een uitgevoerd vloerproject in Arnhem"
+              fill
+              sizes="(min-width: 1152px) 528px, (min-width: 768px) 45vw, calc(100vw - 48px)"
+              className="object-cover"
+            />
+          </div>
+
+          <div>
+            <h2 className="text-3xl font-black text-slate-900 md:text-4xl">
+              Uitgevoerd vloerproject in Arnhem
+            </h2>
+            <p className="mt-4 text-lg leading-8 text-slate-600">
+              Bekijk de foto’s van de oorspronkelijke situatie en het
+              eindresultaat van deze vloer.
+            </p>
+            <Link
+              href="/projecten/vloerleggen"
+              className="mt-5 inline-flex items-center gap-2 font-bold text-blue-700 underline-offset-4 hover:underline"
+            >
+              Bekijk het vloerproject in Arnhem
+              <ArrowRight size={20} />
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* Project relevance */}
       <section className="bg-white py-20 md:py-24">
         <div className="mx-auto max-w-5xl px-6">
@@ -175,12 +207,13 @@ export default function VloerenPage() {
           </p>
 
           <h2 className="mt-4 text-4xl font-black text-slate-900 md:text-5xl">
-            Wilt u uw vloerproject bespreken?
+            Vraag een offerte aan voor uw vloer
           </h2>
 
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-slate-600">
-            Vertel ons welke vloerwerkzaamheden u wilt laten uitvoeren.
-            We bespreken graag uw wensen en de mogelijkheden voor uw project.
+            Vermeld de plaats, het geschatte aantal vierkante meters, het
+            gewenste type vloer en wanneer u wilt beginnen. U kunt foto's van
+            de huidige vloer meesturen. Dan bespreken we wat uw project nodig heeft.
           </p>
 
           <div className="mt-10 flex flex-col justify-center gap-4 sm:flex-row">
