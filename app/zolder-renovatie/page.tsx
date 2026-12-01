@@ -8,9 +8,9 @@ import {
 import ServiceLayout from "../components/services/ServiceLayout";
 
 export const metadata: Metadata = {
-  title: "Zolderrenovatie in Elst",
+  title: "Zolderrenovatie in Gelderland",
   description:
-    "Zolderrenovatie in Elst en omgeving. M.S. Kracht Klusbedrijf helpt met het vernieuwen, isoleren en afwerken van zolders.",
+    "Uw zolder vernieuwen, isoleren of afwerken in Gelderland? Bespreek uw plannen en vraag vrijblijvend een offerte aan.",
   alternates: {
     canonical:
       "https://www.krachtklusbedrijf-ms.nl/zolder-renovatie",
@@ -60,17 +60,18 @@ export default function ZolderRenovatiePage() {
   return (
     <ServiceLayout
       badge="ZOLDER RENOVATIE"
-      title="Zolderrenovatie in Elst en omgeving"
-      description="M.S. Kracht Klusbedrijf helpt particulieren met het vernieuwen, isoleren en afwerken van zolders in Elst en omliggende plaatsen."
+      title="Zolderrenovatie in Gelderland"
+      description="M.S. Kracht Klusbedrijf helpt particulieren met het vernieuwen, isoleren en afwerken van zolders in heel Gelderland."
       serviceName="Zolderrenovatie"
       serviceUrl="https://www.krachtklusbedrijf-ms.nl/zolder-renovatie"
+      quoteDetails="Vermeld hoe u de zolder wilt gebruiken en welke werkzaamheden u overweegt, zoals isolatie of afwerking. Voeg indien mogelijk de globale afmetingen toe."
     >
       {/* Intro */}
       <section className="bg-white py-20 md:py-24">
         <div className="mx-auto max-w-5xl px-6">
           <div className="max-w-4xl">
             <p className="font-semibold uppercase tracking-[4px] text-blue-600">
-              ZOLDERRENOVATIE IN ELST
+              ZOLDERRENOVATIE IN GELDERLAND
             </p>
 
             <h2 className="mt-4 text-4xl font-black text-slate-900 md:text-5xl">
@@ -272,7 +273,7 @@ export default function ZolderRenovatiePage() {
       <section className="bg-white py-20 md:py-24">
         <div className="mx-auto max-w-4xl px-6 text-center">
           <p className="font-semibold uppercase tracking-[4px] text-blue-600">
-            ZOLDERRENOVATIE IN ELST
+            ZOLDERRENOVATIE IN GELDERLAND
           </p>
 
           <h2 className="mt-4 text-4xl font-black text-slate-900 md:text-5xl">

@@ -3,6 +3,8 @@ import {
   Paintbrush,
   Hammer,
   Layers,
+  Bath,
+  House,
   Zap,
   ShieldCheck,
   ArrowRight,
@@ -27,6 +29,20 @@ const services = [
     icon: Hammer,
     text: "Renovatie en verbouwing van woningen, badkamers, keukens en andere ruimtes.",
     href: "/renovatie",
+  },
+  {
+    title: "Badkamerrenovatie",
+    icon: Bath,
+    text: "Uw badkamer vernieuwen, van tegelwerk tot de afwerking van de ruimte.",
+    href: "/badkamer-renovatie",
+    linkLabel: "Bekijk badkamerrenovatie",
+  },
+  {
+    title: "Zolderrenovatie",
+    icon: House,
+    text: "Uw zolder vernieuwen, isoleren of afwerken zodat de ruimte past bij uw plannen.",
+    href: "/zolder-renovatie",
+    linkLabel: "Bekijk zolderrenovatie",
   },
   {
     title: "Elektra",
@@ -68,7 +84,7 @@ export default function Services() {
         </div>
 
         {/* Services */}
-        <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-4">
           {services.map((service) => {
             const Icon = service.icon;
 
@@ -76,7 +92,7 @@ export default function Services() {
               <Link
                 key={service.title}
                 href={service.href}
-                className="group rounded-3xl border border-slate-200 bg-white p-8 shadow-lg transition duration-300 hover:-translate-y-2 hover:border-blue-500 hover:shadow-2xl"
+                className="group rounded-3xl first:md:col-span-2 border border-slate-200 bg-white p-8 shadow-lg transition duration-300 hover:-translate-y-2 hover:border-blue-500 hover:shadow-2xl"
               >
                 <div className="mb-8 flex h-20 w-20 items-center justify-center rounded-2xl bg-blue-100 transition duration-300 group-hover:bg-blue-600">
                   <Icon

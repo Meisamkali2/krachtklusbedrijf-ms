@@ -8,9 +8,9 @@ import {
 import ServiceLayout from "../components/services/ServiceLayout";
 
 export const metadata: Metadata = {
-  title: "Isolatie in Elst",
+  title: "Isolatie bij renovatie in Gelderland",
   description:
-    "Isolatiewerkzaamheden in Elst en omgeving. M.S. Kracht Klusbedrijf helpt bij isolatie van woningen als onderdeel van renovatie en verbouwing.",
+    "Isolatiewerkzaamheden in Gelderland als onderdeel van woningrenovatie. Beschrijf welke ruimte u wilt isoleren en vraag vrijblijvend een offerte aan.",
   alternates: {
     canonical: "https://www.krachtklusbedrijf-ms.nl/isolatie",
   },
@@ -59,17 +59,18 @@ export default function IsolatiePage() {
   return (
     <ServiceLayout
       badge="ISOLATIE"
-      title="Isolatie in Elst en omgeving"
-      description="M.S. Kracht Klusbedrijf helpt particulieren met isolatiewerkzaamheden als onderdeel van renovatie en verbouwing in Elst en omliggende plaatsen."
+      title="Isolatie bij renovatie in Gelderland"
+      description="M.S. Kracht Klusbedrijf helpt particulieren met isolatiewerkzaamheden als onderdeel van renovatie en verbouwing in heel Gelderland."
       serviceName="Isolatie"
       serviceUrl="https://www.krachtklusbedrijf-ms.nl/isolatie"
+      quoteDetails="Vermeld welk deel van de woning u wilt isoleren en of daar al isolatie aanwezig is. Beschrijf ook eventuele andere renovatiewerkzaamheden."
     >
       {/* Intro */}
       <section className="bg-white py-20 md:py-24">
         <div className="mx-auto max-w-5xl px-6">
           <div className="max-w-4xl">
             <p className="font-semibold uppercase tracking-[4px] text-blue-600">
-              ISOLATIE IN ELST
+              ISOLATIE IN GELDERLAND
             </p>
 
             <h2 className="mt-4 text-4xl font-black text-slate-900 md:text-5xl">
@@ -271,7 +272,7 @@ export default function IsolatiePage() {
       <section className="bg-white py-20 md:py-24">
         <div className="mx-auto max-w-4xl px-6 text-center">
           <p className="font-semibold uppercase tracking-[4px] text-blue-600">
-            ISOLATIE IN ELST
+            ISOLATIE IN GELDERLAND
           </p>
 
           <h2 className="mt-4 text-4xl font-black text-slate-900 md:text-5xl">

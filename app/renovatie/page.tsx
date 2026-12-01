@@ -83,6 +83,7 @@ export default function RenovatiePage() {
       description="M.S. Kracht Klusbedrijf helpt particulieren met woningrenovatie en verschillende verbouwingswerkzaamheden in heel Gelderland."
       serviceName="Renovatie"
       serviceUrl="https://www.krachtklusbedrijf-ms.nl/renovatie"
+      quoteDetails="Vermeld welke ruimtes u wilt aanpakken, welke werkzaamheden u wilt combineren en wanneer u ongeveer wilt starten."
     >
       {/* Intro */}
       <section className="bg-white py-14 md:py-24">
@@ -307,7 +308,7 @@ export default function RenovatiePage() {
       <section className="bg-white py-20 md:py-24">
         <div className="mx-auto max-w-4xl px-6 text-center">
           <p className="font-semibold uppercase tracking-[4px] text-blue-600">
-            RENOVATIE IN ELST
+            RENOVATIE IN GELDERLAND
           </p>
 
           <h2 className="mt-4 text-4xl font-black text-slate-900 md:text-5xl">
