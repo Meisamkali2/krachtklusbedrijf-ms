@@ -33,8 +33,8 @@ const services = [
     href: "/badkamer-renovatie",
   },
   {
-    title: "Vloeren leggen",
-    text: "Vloeren leggen en vernieuwen als onderdeel van een renovatie of verbouwing.",
+    title: "Laminaat en vloeren leggen",
+    text: "Een bestaande vloer vernieuwen of laminaat laten leggen in Elst. We bespreken welke voorbereiding en afwerking nodig zijn.",
     href: "/vloeren",
   },
   {
