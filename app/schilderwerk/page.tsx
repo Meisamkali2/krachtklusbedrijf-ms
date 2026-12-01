@@ -4,10 +4,10 @@ import { ArrowRight, CheckCircle, Phone } from "lucide-react";
 import ServiceLayout from "../components/services/ServiceLayout";
 
 export const metadata: Metadata = {
-  title: "Schilderwerk in Elst",
+  title: "Schilderwerk in Gelderland",
   alternates: { canonical: "/schilderwerk" },
   description:
-    "Schilderwerk in Elst en omgeving voor woningen en panden. Binnen- en buitenschilderwerk, muren, plafonds, deuren en kozijnen.",
+    "Binnen- of buitenschilderwerk in Gelderland? Laat muren, plafonds, deuren of kozijnen schilderen en vraag vrijblijvend een offerte aan.",
 };
 
 const services = [
@@ -35,17 +35,18 @@ export default function SchilderwerkPage() {
   return (
     <ServiceLayout
       badge="SCHILDERWERK"
-      title="Schilderwerk in Elst en omgeving"
-      description="M.S. Kracht Klusbedrijf verzorgt binnen- en buitenschilderwerk voor woningen en andere panden in Elst en omliggende plaatsen."
+      title="Schilderwerk in Gelderland"
+      description="M.S. Kracht Klusbedrijf verzorgt binnen- en buitenschilderwerk voor woningen en andere panden in heel Gelderland."
       serviceName="Schilderwerk"
       serviceUrl="https://www.krachtklusbedrijf-ms.nl/schilderwerk"
+      quoteDetails="Vermeld of het om binnen- of buitenschilderwerk gaat, welke oppervlakken u wilt laten schilderen en hoe het huidige schilderwerk eraan toe is."
     >
       {/* Intro */}
       <section className="bg-white py-20 md:py-24">
         <div className="mx-auto max-w-5xl px-6">
           <div className="max-w-4xl">
             <p className="font-semibold uppercase tracking-[4px] text-blue-600">
-              Schilderwerk in Elst
+              Schilderwerk in Gelderland
             </p>
 
             <h2 className="mt-4 text-4xl font-black text-slate-900 md:text-5xl">
@@ -206,7 +207,7 @@ export default function SchilderwerkPage() {
       <section className="bg-slate-100 py-20 md:py-24">
         <div className="mx-auto max-w-4xl px-6 text-center">
           <p className="font-semibold uppercase tracking-[4px] text-blue-600">
-            Schilderwerk in Elst
+            Schilderwerk in Gelderland
           </p>
 
           <h2 className="mt-4 text-4xl font-black text-slate-900 md:text-5xl">
