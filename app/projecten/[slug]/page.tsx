@@ -2,6 +2,8 @@ import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
+import BreadcrumbSchema from "../../components/seo/BreadcrumbSchema";
+import { pageMetadata } from "../../lib/pageMetadata";
 import { projects } from "../../components/data/projects";
 
 type Props = {
@@ -21,13 +23,13 @@ export async function generateMetadata({
     };
   }
 
-  return {
-    title: { absolute: project.seoTitle },
+  return pageMetadata({
+    title: project.seoTitle,
     description: project.seoDescription,
-    alternates: {
-      canonical: `https://www.krachtklusbedrijf-ms.nl/projecten/${project.slug}`,
-    },
-  };
+    path: `/projecten/${project.slug}`,
+    image: project.cover,
+    absoluteTitle: true,
+  });
 }
 
 export default async function ProjectPage({ params }: Props) {
@@ -50,6 +52,14 @@ export default async function ProjectPage({ params }: Props) {
 
   return (
     <main className="bg-slate-50">
+      <BreadcrumbSchema
+        items={[
+          { name: "Home", url: "https://www.krachtklusbedrijf-ms.nl/" },
+          { name: "Projecten", url: "https://www.krachtklusbedrijf-ms.nl/projecten" },
+          { name: project.title, url: `https://www.krachtklusbedrijf-ms.nl/projecten/${project.slug}` },
+        ]}
+      />
+
       {/* HERO */}
       <section className="bg-gradient-to-r from-blue-950 via-blue-900 to-blue-700 py-24 text-white">
         <div className="mx-auto max-w-7xl px-6">
@@ -429,6 +439,23 @@ export default async function ProjectPage({ params }: Props) {
           </div>
         </div>
       </section>
+
+      {project.relatedServices && (
+        <section className="bg-slate-50 px-6 py-12">
+          <div className="mx-auto max-w-6xl">
+            <h2 className="text-2xl font-bold text-slate-900">Gerelateerde diensten</h2>
+            <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-3">
+              {project.relatedServices.map(({ href, label }) => (
+                <li key={href}>
+                  <Link href={href} className="font-semibold text-blue-700 underline underline-offset-4">
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
 
       {/* WHY US */}
       <section className="bg-slate-50 py-24">

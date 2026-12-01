@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "../lib/pageMetadata";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -7,15 +7,12 @@ import {
 } from "lucide-react";
 import ServiceLayout from "../components/services/ServiceLayout";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Badkamerrenovatie in Gelderland",
   description:
     "Uw badkamer vernieuwen in Gelderland? Bespreek de indeling, het tegelwerk en de afwerking met M.S. Kracht Klusbedrijf.",
-  alternates: {
-    canonical:
-      "https://www.krachtklusbedrijf-ms.nl/badkamer-renovatie",
-  },
-};
+  path: "/badkamer-renovatie",
+});
 
 const bathroomServices = [
   {

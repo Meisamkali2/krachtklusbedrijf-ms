@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "../lib/pageMetadata";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -7,15 +7,12 @@ import {
 } from "lucide-react";
 import ServiceLayout from "../components/services/ServiceLayout";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Zolderrenovatie in Gelderland",
   description:
     "Uw zolder vernieuwen, isoleren of afwerken in Gelderland? Bespreek uw plannen en vraag vrijblijvend een offerte aan.",
-  alternates: {
-    canonical:
-      "https://www.krachtklusbedrijf-ms.nl/zolder-renovatie",
-  },
-};
+  path: "/zolder-renovatie",
+});
 
 const atticServices = [
   {
@@ -302,6 +299,17 @@ export default function ZolderRenovatiePage() {
               Bel direct
             </a>
           </div>
+        </div>
+      </section>
+      <section className="bg-white px-6 py-12">
+        <div className="mx-auto max-w-5xl">
+          <h2 className="text-2xl font-bold text-slate-900">Bekijk ons werk</h2>
+          <Link
+            href="/projecten/zolderrenovatie"
+            className="mt-4 inline-block font-semibold text-blue-700 underline underline-offset-4"
+          >
+            Bekijk de zolderrenovatie in Nijmegen
+          </Link>
         </div>
       </section>
     </ServiceLayout>
