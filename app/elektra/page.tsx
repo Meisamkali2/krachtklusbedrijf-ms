@@ -1,13 +1,13 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "../lib/pageMetadata";
 import Link from "next/link";
 import ServiceLayout from "../components/services/ServiceLayout";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Elektra bij renovatie in Gelderland",
   description:
     "Elektrische werkzaamheden bij een renovatie of verbouwing in Gelderland. Bespreek de bestaande situatie en de gewenste aanpassingen.",
-  alternates: { canonical: "/elektra" },
-};
+  path: "/elektra",
+});
 
 export default function ElektraPage() {
   return (
