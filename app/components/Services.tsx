@@ -2,12 +2,20 @@ import Link from "next/link";
 import {
   Paintbrush,
   Hammer,
+  Layers,
   Zap,
   ShieldCheck,
   ArrowRight,
 } from "lucide-react";
 
 const services = [
+  {
+    title: "Laminaat en vloeren leggen",
+    icon: Layers,
+    text: "Laminaat laten leggen of een bestaande vloer vernieuwen in Elst en omgeving. We bespreken de ondergrond en de afwerking vooraf.",
+    href: "/vloeren",
+    linkLabel: "Bekijk vloerwerkzaamheden",
+  },
   {
     title: "Schilderwerk",
     icon: Paintbrush,
@@ -53,14 +61,14 @@ export default function Services() {
           </h2>
 
           <p className="mx-auto mt-6 max-w-3xl text-lg leading-8 text-slate-600">
-            Van schilderwerk en renovatie tot elektra en isolatie. M.S.
+            Van laminaat leggen en schilderwerk tot renovatie, elektra en isolatie. M.S.
             Kracht Klusbedrijf helpt u met verschillende werkzaamheden in
             Elst en omliggende plaatsen.
           </p>
         </div>
 
         {/* Services */}
-        <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-4">
+        <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-3">
           {services.map((service) => {
             const Icon = service.icon;
 
