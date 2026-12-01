@@ -1,14 +1,14 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "../lib/pageMetadata";
 import Link from "next/link";
 import { ArrowRight, CheckCircle, Phone } from "lucide-react";
 import ServiceLayout from "../components/services/ServiceLayout";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Schilderwerk in Gelderland",
-  alternates: { canonical: "/schilderwerk" },
   description:
     "Binnen- of buitenschilderwerk in Gelderland? Laat muren, plafonds, deuren of kozijnen schilderen en vraag vrijblijvend een offerte aan.",
-};
+  path: "/schilderwerk",
+});
 
 const services = [
   {
@@ -236,6 +236,17 @@ export default function SchilderwerkPage() {
               Bel direct
             </a>
           </div>
+        </div>
+      </section>
+      <section className="bg-white px-6 py-12">
+        <div className="mx-auto max-w-5xl">
+          <h2 className="text-2xl font-bold text-slate-900">Bekijk ons werk</h2>
+          <Link
+            href="/projecten/stucwerk-schilderwerk"
+            className="mt-4 inline-block font-semibold text-blue-700 underline underline-offset-4"
+          >
+            Bekijk uitgevoerd stuc- en schilderwerk
+          </Link>
         </div>
       </section>
     </ServiceLayout>
