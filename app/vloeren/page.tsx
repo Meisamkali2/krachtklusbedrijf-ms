@@ -5,10 +5,10 @@ import { ArrowRight, CheckCircle, Phone } from "lucide-react";
 import ServiceLayout from "../components/services/ServiceLayout";
 
 export const metadata: Metadata = {
-  title: "Laminaat en vloeren leggen in Elst",
+  title: "Laminaat en vloeren leggen in Gelderland",
   alternates: { canonical: "/vloeren" },
   description:
-    "Laminaat laten leggen of een vloer vernieuwen in Elst en omgeving? Bekijk ons vloerproject in Arnhem en vraag vrijblijvend een offerte aan.",
+    "Laminaat laten leggen of een vloer vernieuwen in Gelderland? Bekijk ons vloerproject in Arnhem en vraag vrijblijvend een offerte aan.",
 };
 
 const services = [
@@ -36,7 +36,7 @@ export default function VloerenPage() {
   return (
     <ServiceLayout
       badge="VLOEREN"
-      title="Laminaat en vloeren leggen in Elst en omgeving"
+      title="Laminaat en vloeren leggen in Gelderland"
       description="Wilt u laminaat laten leggen of een bestaande vloer vernieuwen? M.S. Kracht Klusbedrijf bespreekt de ondergrond, voorbereiding en afwerking van uw vloerproject."
       serviceName="Vloeren"
       serviceUrl="https://www.krachtklusbedrijf-ms.nl/vloeren"
@@ -46,7 +46,7 @@ export default function VloerenPage() {
         <div className="mx-auto max-w-5xl px-6">
           <div className="max-w-4xl">
             <p className="font-semibold uppercase tracking-[4px] text-blue-600">
-              Vloeren in Elst
+              Vloeren in Gelderland
             </p>
 
             <h2 className="mt-4 text-4xl font-black text-slate-900 md:text-5xl">
@@ -67,7 +67,7 @@ export default function VloerenPage() {
               </p>
 
               <p>
-                We bespreken vooraf wat er nodig is voor uw project en
+                Vanuit Elst werken we in heel Gelderland. We bespreken vooraf wat er nodig is voor uw project en
                 stemmen de werkzaamheden af op de ruimte en uw wensen.
               </p>
             </div>
@@ -203,7 +203,7 @@ export default function VloerenPage() {
       <section className="bg-slate-100 py-20 md:py-24">
         <div className="mx-auto max-w-4xl px-6 text-center">
           <p className="font-semibold uppercase tracking-[4px] text-blue-600">
-            Vloeren in Elst en omgeving
+            Vloeren in Gelderland
           </p>
 
           <h2 className="mt-4 text-4xl font-black text-slate-900 md:text-5xl">

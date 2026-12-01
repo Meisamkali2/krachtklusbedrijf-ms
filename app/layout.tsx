@@ -18,12 +18,12 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://www.krachtklusbedrijf-ms.nl"),
 
   title: {
-    default: "M.S. Kracht Klusbedrijf | Klusbedrijf in Elst",
+    default: "Klusbedrijf in Gelderland | M.S. Kracht Klusbedrijf",
     template: "%s | M.S. Kracht Klusbedrijf",
   },
 
   description:
-    "Klusbedrijf in Elst, Arnhem en Nijmegen voor renovatie, schilderwerk, badkamers, vloeren en isolatie. Vraag vrijblijvend een offerte aan.",
+    "Klusbedrijf uit Elst voor renovatie, laminaat, vloeren, schilderwerk en badkamers in heel Gelderland. Vraag vrijblijvend een offerte aan.",
 
   keywords: [
     "klusbedrijf Elst",
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "M.S. Kracht Klusbedrijf",
     description:
-      "Klusbedrijf voor renovatie, schilderwerk, vloeren, badkamers, isolatie en verbouwingen in Elst, Arnhem en Nijmegen.",
+      "Klusbedrijf voor renovatie, schilderwerk, vloeren, badkamers, isolatie en verbouwingen in heel Gelderland.",
     url: "https://www.krachtklusbedrijf-ms.nl",
     siteName: "M.S. Kracht Klusbedrijf",
     locale: "nl_NL",

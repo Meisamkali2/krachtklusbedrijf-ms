@@ -21,14 +21,13 @@ export default function ServiceArea() {
           </span>
 
           <h2 className="mt-6 text-4xl font-bold text-slate-900 md:text-5xl">
-            Ons werkgebied in Elst en omgeving
+            Ons werkgebied in heel Gelderland
           </h2>
 
           <p className="mx-auto mt-6 max-w-3xl text-lg leading-8 text-gray-600">
-            M.S. Kracht Klusbedrijf is gevestigd in Elst en actief in
-            omliggende plaatsen zoals Arnhem, Nijmegen, Bemmel, Huissen,
-            Lent en Oosterbeek. Bekijk onze lokale pagina&apos;s voor meer
-            informatie over onze werkzaamheden per plaats.
+            M.S. Kracht Klusbedrijf werkt vanuit Elst in de hele provincie
+            Gelderland, van Arnhem en Nijmegen tot Apeldoorn en Doetinchem.
+            Hieronder vindt u onze lokale pagina&apos;s.
           </p>
         </div>
 
@@ -55,11 +54,11 @@ export default function ServiceArea() {
           <Building2 size={48} className="mx-auto mb-6" />
 
           <h3 className="text-3xl font-bold">
-            Woont u buiten deze plaatsen?
+            Een klus elders in Gelderland?
           </h3>
 
           <p className="mx-auto mt-6 max-w-3xl leading-8 text-blue-100">
-            Staat uw plaats er niet tussen? Neem gerust contact met ons op.
+            Staat uw plaats in Gelderland er niet tussen? U kunt ook bij ons terecht.
             Vertel ons waar u woont en wat u wilt laten uitvoeren. We
             bespreken graag uw project en bekijken samen wat er mogelijk is.
           </p>

@@ -43,12 +43,12 @@ export default function Home() {
               </p>
 
               <h1 className="text-4xl font-black leading-tight sm:text-5xl md:text-7xl">
-                Klusbedrijf in Elst voor renovatie en verbouwing
+                Klusbedrijf in Gelderland voor renovatie en verbouwing
               </h1>
 
               <p className="mx-auto mt-5 max-w-3xl text-base leading-7 text-blue-50 md:text-2xl md:leading-10">
                 Van badkamerrenovatie en schilderwerk tot vloeren en zolderrenovatie.
-                Vertel ons wat u wilt laten uitvoeren in Elst en omgeving en vraag vrijblijvend een offerte aan.
+                Vanuit Elst werken we in heel Gelderland. Beschrijf uw klus en vraag vrijblijvend een offerte aan.
               </p>
 
               <div className="mt-10 flex flex-col justify-center gap-4 sm:flex-row">
