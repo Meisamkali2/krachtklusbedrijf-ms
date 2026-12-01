@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "../lib/pageMetadata";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -8,14 +8,12 @@ import {
 } from "lucide-react";
 import ServiceLayout from "../components/services/ServiceLayout";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Renovatie en verbouwing in Gelderland",
   description:
     "Uw woning renoveren of verbouwen in Gelderland? Bespreek uw plannen met M.S. Kracht Klusbedrijf en vraag vrijblijvend een offerte aan.",
-  alternates: {
-    canonical: "https://www.krachtklusbedrijf-ms.nl/renovatie",
-  },
-};
+  path: "/renovatie",
+});
 
 const renovationServices = [
   {
@@ -337,6 +335,17 @@ export default function RenovatiePage() {
               Bel direct
             </a>
           </div>
+        </div>
+      </section>
+      <section className="bg-white px-6 py-12">
+        <div className="mx-auto max-w-5xl">
+          <h2 className="text-2xl font-bold text-slate-900">Bekijk ons werk</h2>
+          <Link
+            href="/projecten/uitbouw"
+            className="mt-4 inline-block font-semibold text-blue-700 underline underline-offset-4"
+          >
+            Bekijk een uitgevoerde uitbouw in Elst
+          </Link>
         </div>
       </section>
     </ServiceLayout>
