@@ -9,9 +9,9 @@ import {
 import ServiceLayout from "../components/services/ServiceLayout";
 
 export const metadata: Metadata = {
-  title: "Renovatie en verbouwing in Elst",
+  title: "Renovatie en verbouwing in Gelderland",
   description:
-    "Uw woning renoveren of verbouwen in Elst en omgeving? Bespreek uw plannen met M.S. Kracht Klusbedrijf en vraag vrijblijvend een offerte aan.",
+    "Uw woning renoveren of verbouwen in Gelderland? Bespreek uw plannen met M.S. Kracht Klusbedrijf en vraag vrijblijvend een offerte aan.",
   alternates: {
     canonical: "https://www.krachtklusbedrijf-ms.nl/renovatie",
   },
@@ -79,8 +79,8 @@ export default function RenovatiePage() {
   return (
     <ServiceLayout
       badge="RENOVATIE"
-      title="Renovatie en verbouwing in Elst en omgeving"
-      description="M.S. Kracht Klusbedrijf helpt particulieren met woningrenovatie en verschillende verbouwingswerkzaamheden in Elst en omliggende plaatsen."
+      title="Renovatie en verbouwing in Gelderland"
+      description="M.S. Kracht Klusbedrijf helpt particulieren met woningrenovatie en verschillende verbouwingswerkzaamheden in heel Gelderland."
       serviceName="Renovatie"
       serviceUrl="https://www.krachtklusbedrijf-ms.nl/renovatie"
     >
@@ -89,7 +89,7 @@ export default function RenovatiePage() {
         <div className="mx-auto grid max-w-6xl gap-7 px-6 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-x-16 lg:gap-y-8">
           <div className="lg:col-start-2 lg:row-start-1 lg:self-end">
             <p className="font-semibold uppercase tracking-[4px] text-blue-600">
-              Renovatie in Elst
+              Renovatie in Gelderland
             </p>
 
             <h2 className="mt-4 text-4xl font-black text-slate-900 md:text-5xl">
@@ -239,13 +239,12 @@ export default function RenovatiePage() {
             </p>
 
             <h2 className="mt-4 text-4xl font-black text-slate-900 md:text-5xl">
-              Renovatie in Elst en omliggende plaatsen
+              Renovatie in heel Gelderland
             </h2>
 
             <p className="mx-auto mt-6 max-w-3xl text-lg leading-8 text-slate-600">
               M.S. Kracht Klusbedrijf is gevestigd in Elst en voert
-              renovatie- en verbouwingswerkzaamheden uit in Elst en
-              omliggende plaatsen.
+              renovatie- en verbouwingswerkzaamheden uit in heel Gelderland.
             </p>
           </div>
 
