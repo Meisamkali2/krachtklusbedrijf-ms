@@ -8,9 +8,9 @@ import {
 import ServiceLayout from "../components/services/ServiceLayout";
 
 export const metadata: Metadata = {
-  title: "Badkamerrenovatie in Elst",
+  title: "Badkamerrenovatie in Gelderland",
   description:
-    "Badkamerrenovatie in Elst en omgeving. M.S. Kracht Klusbedrijf helpt met het vernieuwen en afwerken van badkamers.",
+    "Uw badkamer vernieuwen in Gelderland? Bespreek de indeling, het tegelwerk en de afwerking met M.S. Kracht Klusbedrijf.",
   alternates: {
     canonical:
       "https://www.krachtklusbedrijf-ms.nl/badkamer-renovatie",
@@ -60,17 +60,18 @@ export default function BadkamerRenovatiePage() {
   return (
     <ServiceLayout
       badge="BADKAMER RENOVATIE"
-      title="Badkamerrenovatie in Elst en omgeving"
-      description="M.S. Kracht Klusbedrijf helpt particulieren met het vernieuwen en afwerken van badkamers in Elst en omliggende plaatsen."
+      title="Badkamerrenovatie in Gelderland"
+      description="M.S. Kracht Klusbedrijf helpt particulieren met het vernieuwen en afwerken van badkamers in heel Gelderland."
       serviceName="Badkamerrenovatie"
       serviceUrl="https://www.krachtklusbedrijf-ms.nl/badkamer-renovatie"
+      quoteDetails="Vermeld de afmetingen van de badkamer, wat u wilt vernieuwen en of de indeling verandert. Een foto of plattegrond kan helpen."
     >
       {/* Intro */}
       <section className="bg-white py-20 md:py-24">
         <div className="mx-auto max-w-5xl px-6">
           <div className="max-w-4xl">
             <p className="font-semibold uppercase tracking-[4px] text-blue-600">
-              BADKAMER RENOVATIE IN ELST
+              BADKAMER RENOVATIE IN GELDERLAND
             </p>
 
             <h2 className="mt-4 text-4xl font-black text-slate-900 md:text-5xl">
