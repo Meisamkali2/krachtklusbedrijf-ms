@@ -12,7 +12,7 @@ const services = [
   {
     title: "Laminaat en vloeren leggen",
     icon: Layers,
-    text: "Laminaat laten leggen of een bestaande vloer vernieuwen in Elst en omgeving. We bespreken de ondergrond en de afwerking vooraf.",
+    text: "Laminaat laten leggen of een bestaande vloer vernieuwen in Gelderland. We bespreken de ondergrond en de afwerking vooraf.",
     href: "/vloeren",
     linkLabel: "Bekijk vloerwerkzaamheden",
   },
@@ -63,7 +63,7 @@ export default function Services() {
           <p className="mx-auto mt-6 max-w-3xl text-lg leading-8 text-slate-600">
             Van laminaat leggen en schilderwerk tot renovatie, elektra en isolatie. M.S.
             Kracht Klusbedrijf helpt u met verschillende werkzaamheden in
-            Elst en omliggende plaatsen.
+            heel Gelderland.
           </p>
         </div>
 
