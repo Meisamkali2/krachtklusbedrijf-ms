@@ -1,15 +1,15 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "../lib/pageMetadata";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CheckCircle, Phone } from "lucide-react";
 import ServiceLayout from "../components/services/ServiceLayout";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Laminaat en vloeren leggen in Gelderland",
-  alternates: { canonical: "/vloeren" },
   description:
     "Laminaat laten leggen of een vloer vernieuwen in Gelderland? Bekijk ons vloerproject in Arnhem en vraag vrijblijvend een offerte aan.",
-};
+  path: "/vloeren",
+});
 
 const services = [
   {
