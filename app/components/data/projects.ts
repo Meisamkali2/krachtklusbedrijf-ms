@@ -179,6 +179,7 @@ export const projects = [
   {
     slug: "stucwerk-schilderwerk",
     relatedServices: [
+      { href: "/stucwerk", label: "Stucwerk en wandafwerking" },
       { href: "/schilderwerk", label: "Binnen- en buitenschilderwerk" },
     ],
 
