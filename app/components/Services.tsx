@@ -25,6 +25,12 @@ const services = [
     href: "/schilderwerk",
   },
   {
+    title: "Stucwerk",
+    icon: Layers,
+    text: "Muren en plafonds glad laten afwerken, ook in combinatie met schilderwerk.",
+    href: "/stucwerk",
+  },
+  {
     title: "Renovatie",
     icon: Hammer,
     text: "Renovatie en verbouwing van woningen, badkamers, keukens en andere ruimtes.",
