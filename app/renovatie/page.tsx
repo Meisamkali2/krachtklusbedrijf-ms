@@ -9,13 +9,14 @@ import {
 import ServiceLayout from "../components/services/ServiceLayout";
 
 export const metadata = pageMetadata({
-  title: "Renovatie en verbouwing in Gelderland",
+  title: "Complete woningrenovatie in Elst en omgeving",
   description:
-    "Uw woning renoveren of verbouwen in Gelderland? Bespreek uw plannen met M.S. Kracht Klusbedrijf en vraag vrijblijvend een offerte aan.",
+    "Complete woningrenovatie in Elst, Arnhem of Nijmegen? Bespreek uw verbouwing, vloeren, stucwerk en afwerking. Vraag vrijblijvend een offerte aan.",
   path: "/renovatie",
 });
 
 const renovationServices = [
+  { title: "Stucwerk", text: "Muren en plafonds glad afwerken als onderdeel van uw renovatie.", href: "/stucwerk" },
   {
     title: "Badkamerrenovatie",
     text: "Uw badkamer vernieuwen en de ruimte praktisch en verzorgd afwerken.",
@@ -77,11 +78,11 @@ export default function RenovatiePage() {
   return (
     <ServiceLayout
       badge="RENOVATIE"
-      title="Renovatie en verbouwing in Gelderland"
-      description="M.S. Kracht Klusbedrijf helpt particulieren met woningrenovatie en verschillende verbouwingswerkzaamheden in heel Gelderland."
+      title="Complete woningrenovatie in Elst en omgeving"
+      description="M.S. Kracht Klusbedrijf helpt huiseigenaren, verhuurders en vastgoedbeheerders met complete renovaties en kleinere verbouwingen in Elst, Arnhem, Nijmegen en omgeving."
       serviceName="Renovatie"
       serviceUrl="https://www.krachtklusbedrijf-ms.nl/renovatie"
-      quoteDetails="Vermeld welke ruimtes u wilt aanpakken, welke werkzaamheden u wilt combineren en wanneer u ongeveer wilt starten."
+      quoteDetails="Vermeld de locatie, het type pand, het aantal ruimtes, de gewenste werkzaamheden en uw planning. Stuur eventueel foto’s mee."
     >
       {/* Intro */}
       <section className="bg-white py-14 md:py-24">
@@ -92,7 +93,7 @@ export default function RenovatiePage() {
             </p>
 
             <h2 className="mt-4 text-4xl font-black text-slate-900 md:text-5xl">
-              Uw woning renoveren of verbouwen
+              Een complete woning of meerdere ruimtes renoveren
             </h2>
           </div>
 
@@ -110,12 +111,11 @@ export default function RenovatiePage() {
               <p>
                 Een renovatie kan bestaan uit het vernieuwen van één ruimte
                 of uit meerdere werkzaamheden binnen dezelfde verbouwing.
-                M.S. Kracht Klusbedrijf helpt particulieren bij verschillende
-                renovatie- en verbouwingswerkzaamheden.
+                M.S. Kracht Klusbedrijf helpt huiseigenaren, verhuurders en vastgoedbeheerders bij renovaties van woningen en meerdere ruimtes.
               </p>
 
               <p>
-                Van schilderwerk en vloeren tot badkamers, isolatie en
+                Van stucwerk, schilderwerk en vloeren tot badkamers, keukens, isolatie en
                 zolderrenovatie: we bespreken wat uw woning nodig heeft en
                 welke werkzaamheden bij uw project passen.
               </p>
