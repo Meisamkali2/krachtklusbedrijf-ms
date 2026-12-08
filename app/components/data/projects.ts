@@ -249,4 +249,26 @@ export const projects = [
       "Tegelafwerking",
     ],
   },
+  {
+    slug: "29-studentenkamers-utrecht",
+    title: "Renovatie van 29 studentenkamers in Utrecht",
+    city: "Utrecht",
+    service: "Fermacell en binnenschilderwerk",
+    description:
+      "M.S. Kracht Klusbedrijf werkte aan de renovatie van 29 studentenkamers in Utrecht. Onze werkzaamheden omvatten het plaatsen van Fermacell-platen en binnenschilderwerk. De foto’s tonen verschillende ruimtes en fasen van het project.",
+    seoTitle:
+      "Renovatie van 29 studentenkamers in Utrecht | M.S. Kracht Klusbedrijf",
+    seoDescription:
+      "Bekijk de projectfoto’s van 29 studentenkamers in Utrecht, met Fermacell en binnenschilderwerk door M.S. Kracht Klusbedrijf.",
+    cover: "/projecten/29-studentenkamers-utrecht/ms1.jpeg",
+    gallery: Array.from(
+      { length: 10 },
+      (_, index) => `/projecten/29-studentenkamers-utrecht/ms${index + 1}.jpeg`
+    ),
+    services: ["Fermacell", "Binnenschilderwerk"],
+    relatedServices: [
+      { href: "/renovatie", label: "Renovatie en verbouwing" },
+      { href: "/schilderwerk", label: "Binnenschilderwerk" },
+    ],
+  },
 ];

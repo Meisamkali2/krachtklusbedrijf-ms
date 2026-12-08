@@ -74,7 +74,7 @@ export default function ProjectenPage() {
 
           <div className="mt-16 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
             {projects.map((project) => {
-              const image = project.after?.[0] || project.before?.[0];
+              const image = project.after?.[0] || project.before?.[0] || project.cover;
 
               return (
                 <Link
