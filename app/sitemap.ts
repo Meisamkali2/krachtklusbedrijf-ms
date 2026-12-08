@@ -6,6 +6,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const services = [
     "schilderwerk",
+    "stucwerk",
     "renovatie",
     "badkamer-renovatie",
     "vloeren",
