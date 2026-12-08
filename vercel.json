@@ -1,0 +1,7 @@
+{
+  "git": {
+    "deploymentEnabled": {
+      "verify-utrecht-29-studentenkamers": false
+    }
+  }
+}

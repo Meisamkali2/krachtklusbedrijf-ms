@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - main
+      - verify-utrecht-29-studentenkamers
   schedule:
     - cron: "0 6 * * 1"
 
