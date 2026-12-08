@@ -8,7 +8,7 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Klusbedrijf in Elst",
+  title: "Klusjesman en klusbedrijf in Elst",
   description:
     "Klusjesman of klusbedrijf in Elst gezocht? Voor renovatie, schilderwerk, badkamers, vloeren en isolatie. Vraag vrijblijvend een offerte aan.",
   alternates: {
@@ -88,13 +88,14 @@ export default function ElstPage() {
           </p>
 
           <h1 className="mt-5 max-w-4xl text-4xl font-black leading-tight md:text-6xl">
-            Klusbedrijf in Elst voor renovatie en verbouwing
+            Klusjesman en klusbedrijf in Elst
           </h1>
 
           <p className="mt-8 max-w-3xl text-lg leading-8 text-slate-300 md:text-xl">
-            M.S. Kracht Klusbedrijf helpt particulieren in Elst met
-            renovatie, verbouwing, schilderwerk, vloeren, badkamers,
-            zolderrenovatie en isolatie.
+            Zoekt u een klusjesman in Elst voor schilderwerk, vloeren of een renovatie?
+            M.S. Kracht Klusbedrijf helpt particulieren met verbouwingen, badkamers,
+            zolderrenovatie en isolatie. Beschrijf uw klus en stuur eventueel foto's mee
+            voor een vrijblijvende offerte.
           </p>
 
           <div className="mt-10 flex flex-col gap-4 sm:flex-row">
