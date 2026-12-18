@@ -4,7 +4,6 @@ import { pageMetadata } from "./lib/pageMetadata";
 import Header from "./components/Header";
 import Services from "./components/Services";
 import Projecten from "./components/Projecten";
-import FloatingButtons from "./components/FloatingButtons";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import BeforeAfterSlider from "./components/BeforeAfterSlider";
@@ -157,8 +156,6 @@ export default function Home() {
 
         {/* CONTACT */}
         <Contact />
-
-        <FloatingButtons />
 
         <Footer />
       </main>

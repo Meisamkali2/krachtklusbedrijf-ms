@@ -36,7 +36,7 @@ export default function FloatingButtons() {
         <a href="https://wa.me/31643680281" target="_blank" rel="noopener noreferrer" className="flex min-h-12 flex-col items-center justify-center gap-1 rounded-lg bg-green-700 text-xs font-semibold"><FaWhatsapp size={20} />WhatsApp</a>
         <a href="/#contact" className="flex min-h-12 flex-col items-center justify-center rounded-lg bg-blue-600 px-1 text-center text-sm font-bold">Offerte aanvragen</a>
       </nav>
-      <div aria-hidden="true" className="h-20 lg:hidden" />
+      <div aria-hidden="true" className="h-[calc(4.5rem+env(safe-area-inset-bottom))] shrink-0 lg:hidden" />
     <div className="fixed bottom-6 right-6 z-50 hidden flex-col items-end gap-3 lg:flex">
 
       {open &&

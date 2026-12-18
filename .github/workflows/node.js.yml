@@ -234,9 +234,17 @@ jobs:
                   self.descriptions = []
                   self.title = ""
                   self.in_title = False
+                  self.contact_nav_count = 0
+                  self.contact_links = set()
+                  self.in_contact_nav = False
 
               def handle_starttag(self, tag, attrs):
                   attrs = dict(attrs)
+                  if tag == "nav" and attrs.get("aria-label") == "Snel contact":
+                      self.contact_nav_count += 1
+                      self.in_contact_nav = True
+                  if tag == "a" and self.in_contact_nav:
+                      self.contact_links.add(attrs.get("href"))
                   if tag == "link" and attrs.get("rel") == "canonical":
                       self.canonicals.append(attrs.get("href"))
                   if tag == "meta" and attrs.get("name") == "description":
@@ -245,6 +253,8 @@ jobs:
                       self.in_title = True
 
               def handle_endtag(self, tag):
+                  if tag == "nav":
+                      self.in_contact_nav = False
                   if tag == "title":
                       self.in_title = False
 
@@ -267,7 +277,9 @@ jobs:
               assert parser.canonicals in accepted, (url, parser.canonicals)
               assert parser.title.strip(), f"Missing title: {url}"
               assert any(d.strip() for d in parser.descriptions), f"Missing description: {url}"
+              assert parser.contact_nav_count == 1, (url, "Missing or duplicated quick contact nav")
+              assert {"tel:+31643680281", "https://wa.me/31643680281", "/#contact"}.issubset(parser.contact_links), (url, parser.contact_links)
               print(f"PASS: {expected}")
           assert host + "/sitemap.xml" in fetch("/robots.txt")
-          print(f"PASS: {len(urls)} sitemap pages, canonical URLs, titles, descriptions and robots")
+          print(f"PASS: {len(urls)} sitemap pages, canonical URLs, titles, descriptions, contact links and robots")
           PY

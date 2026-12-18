@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import schema from "./schema";
 import GoogleAnalyticsConsent from "./components/GoogleAnalyticsConsent";
+import FloatingButtons from "./components/FloatingButtons";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -98,6 +99,7 @@ export default function RootLayout({
         <GoogleAnalyticsConsent />
 
         {children}
+        <FloatingButtons />
       </body>
     </html>
   );
