@@ -97,6 +97,16 @@ const schema = {
         "@type": "Offer",
         itemOffered: {
           "@type": "Service",
+          name: "Stucwerk",
+          serviceType: "Wand- en plafondafwerking",
+          url: "https://www.krachtklusbedrijf-ms.nl/stucwerk",
+          areaServed: gelderland,
+        },
+      },
+      {
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
           name: "Badkamerrenovatie",
           serviceType: "Badkamerrenovatie",
           areaServed: gelderland,
@@ -180,6 +190,7 @@ const schema = {
   },
 
   sameAs: [
+    "https://maps.google.com/maps?cid=13304597696887816761",
     "https://www.instagram.com/m.s.krachtklusbedrijf/",
     "https://www.facebook.com/share/19WfPRKxUZ/?mibextid=wwXIfr",
   ],

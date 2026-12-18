@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "../lib/pageMetadata";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -6,14 +6,11 @@ import {
   Phone,
 } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Klusbedrijf in Huissen",
-  description:
-    "Klusbedrijf in Huissen voor renovatie, verbouwing, schilderwerk, vloeren, badkamerrenovatie, zolderrenovatie en isolatie. Vraag vrijblijvend een offerte aan.",
-  alternates: {
-    canonical: "https://www.krachtklusbedrijf-ms.nl/huissen",
-  },
-};
+export const metadata = pageMetadata({
+  title: "Klusbedrijf Huissen | Renovatie & vloeren",
+  description: "Uw woning in Huissen opknappen? Wij helpen met renovatie, badkamer- en tegelwerk, schilderwerk en vloeren. Vraag vrijblijvend een offerte aan.",
+  path: "/huissen",
+});
 
 const services = [
   {
@@ -278,6 +275,24 @@ export default function HuissenPage() {
                 We voeren de werkzaamheden zorgvuldig uit met aandacht voor
                 een nette eindafwerking.
               </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-white px-6 py-16">
+        <div className="mx-auto max-w-5xl">
+          <h2 className="text-3xl font-bold text-slate-900">Badkamer, tegelwerk of vloer vernieuwen in Huissen?</h2>
+          <div className="mt-6 grid gap-6 md:grid-cols-2">
+            <div className="rounded-2xl bg-slate-50 p-6">
+              <h3 className="text-xl font-bold">Badkamer en tegelwerk</h3>
+              <p className="mt-3 text-slate-700">Geef aan of u alleen de tegels wilt vernieuwen of ook de indeling, sanitair en afwerking wilt aanpakken. Foto’s van de huidige badkamer helpen bij de beoordeling.</p>
+              <Link href="/badkamer-renovatie" className="mt-4 inline-block font-semibold text-blue-700 underline">Badkamerrenovatie</Link>
+            </div>
+            <div className="rounded-2xl bg-slate-50 p-6">
+              <h3 className="text-xl font-bold">Laminaat en vloeren leggen</h3>
+              <p className="mt-3 text-slate-700">Vermeld het vloeroppervlak, de huidige ondergrond en de gewenste vloerafwerking. We bespreken welke voorbereiding, plaatsing en afwerking nodig zijn.</p>
+              <Link href="/vloeren" className="mt-4 inline-block font-semibold text-blue-700 underline">Vloeren leggen</Link>
             </div>
           </div>
         </div>

@@ -1,5 +1,6 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "../lib/pageMetadata";
 import Link from "next/link";
+import Image from "next/image";
 import {
   ArrowRight,
   CheckCircle,
@@ -7,14 +8,11 @@ import {
   Phone,
 } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Klusjesman en klusbedrijf in Elst",
-  description:
-    "Klusjesman of klusbedrijf in Elst gezocht? Voor renovatie, schilderwerk, badkamers, vloeren en isolatie. Vraag vrijblijvend een offerte aan.",
-  alternates: {
-    canonical: "https://www.krachtklusbedrijf-ms.nl/elst",
-  },
-};
+export const metadata = pageMetadata({
+  title: "Klusjesman in Elst voor klussen en renovatie",
+  description: "Klusjesman in Elst gezocht voor schilderwerk, laminaat, badkamers of renovatie? Bekijk onze uitgevoerde projecten in Elst. Vrijblijvende offerte.",
+  path: "/elst",
+});
 
 const services = [
   {
@@ -41,6 +39,16 @@ const services = [
     title: "Zolderrenovatie",
     text: "Uw zolder vernieuwen, isoleren en afwerken zodat de ruimte beter bij uw wensen past.",
     href: "/zolder-renovatie",
+  },
+  {
+    title: "Stucwerk",
+    text: "Muren en plafonds glad laten afwerken, ook in combinatie met schilderwerk.",
+    href: "/stucwerk",
+  },
+  {
+    title: "Elektra bij renovatie",
+    text: "Elektrische werkzaamheden afstemmen op de planning en de gewenste afwerking.",
+    href: "/elektra",
   },
   {
     title: "Isolatie",
@@ -88,7 +96,7 @@ export default function ElstPage() {
           </p>
 
           <h1 className="mt-5 max-w-4xl text-4xl font-black leading-tight md:text-6xl">
-            Klusjesman en klusbedrijf in Elst
+            Klusjesman in Elst voor klussen en renovatie
           </h1>
 
           <p className="mt-8 max-w-3xl text-lg leading-8 text-slate-300 md:text-xl">
@@ -277,7 +285,7 @@ export default function ElstPage() {
           </p>
 
           <h2 className="mt-4 text-4xl font-black md:text-5xl">
-            Bekijk onze projecten
+            Uitgevoerde klussen in Elst
           </h2>
 
           <p className="mt-6 max-w-3xl text-lg leading-8 text-slate-300">
@@ -286,6 +294,22 @@ export default function ElstPage() {
             Klusbedrijf zijn uitgevoerd.
           </p>
 
+          <div className="mt-8 grid gap-6 sm:grid-cols-2">
+            {[
+              { href: "/projecten/trap", image: "/projecten/trap/after1.jpeg", title: "Traprenovatie in Elst", text: "Bekijk de voor- en nafoto’s van deze gerenoveerde trap." },
+              { href: "/projecten/uitbouw", image: "/projecten/uitbouw/after2.jpeg", title: "Uitbouw in Elst", text: "Bekijk de gerealiseerde uitbouw met isolatie en afwerking." },
+            ].map((project) => (
+              <Link key={project.href} href={project.href} className="overflow-hidden rounded-2xl bg-white text-slate-900 hover:ring-2 hover:ring-blue-400">
+                <Image src={project.image} alt={project.title} width={800} height={600} sizes="(max-width: 640px) 100vw, 50vw" className="aspect-[4/3] w-full object-cover" />
+                <div className="p-5">
+                  <h3 className="text-xl font-bold">{project.title}</h3>
+                  <p className="mt-2 text-slate-600">{project.text}</p>
+                  <span className="mt-3 inline-block font-semibold text-blue-700">Bekijk project</span>
+                </div>
+              </Link>
+            ))}
+          </div>
+
           <Link
             href="/projecten"
             className="mt-8 inline-flex items-center gap-2 rounded-xl bg-blue-600 px-8 py-4 font-bold transition hover:bg-blue-700"
@@ -293,6 +317,26 @@ export default function ElstPage() {
             Bekijk alle projecten
             <ArrowRight size={20} />
           </Link>
+        </div>
+      </section>
+
+      <section className="px-6 py-16">
+        <div className="mx-auto max-w-4xl">
+          <h2 className="text-3xl font-bold text-slate-900">Veelgestelde vragen over klussen in Elst</h2>
+          <div className="mt-6 space-y-4">
+            <details className="rounded-xl border border-slate-200 p-5">
+              <summary className="cursor-pointer font-semibold">Kan ik verschillende klussen tegelijk laten uitvoeren?</summary>
+              <p className="mt-3 text-slate-700">Ja, bespreek bijvoorbeeld het schilderen van muren, het vernieuwen van vloeren en de afwerking van uw woning in één aanvraag. We stemmen de mogelijkheden en werkzaamheden vooraf met u af.</p>
+            </details>
+            <details className="rounded-xl border border-slate-200 p-5">
+              <summary className="cursor-pointer font-semibold">Wat kost een klusjesman in Elst?</summary>
+              <p className="mt-3 text-slate-700">De kosten hangen af van de werkzaamheden, de bestaande situatie, materialen en omvang van de klus. Stuur uw wensen, afmetingen en eventueel foto’s via het offerteformulier. U kunt vrijblijvend een offerte aanvragen.</p>
+            </details>
+            <details className="rounded-xl border border-slate-200 p-5">
+              <summary className="cursor-pointer font-semibold">Hoe vraag ik een offerte aan?</summary>
+              <p className="mt-3 text-slate-700">Beschrijf uw klus en vermeld uw woonplaats, gewenste planning en eventuele projectfoto’s. <Link href="/#contact" className="font-semibold text-blue-700 underline">Stuur uw aanvraag via het contactformulier.</Link></p>
+            </details>
+          </div>
         </div>
       </section>
 

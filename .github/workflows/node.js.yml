@@ -5,6 +5,9 @@ on:
   push:
     branches:
       - main
+  pull_request:
+    branches:
+      - main
   schedule:
     - cron: "0 6 * * 1"
 
@@ -49,6 +52,7 @@ jobs:
           echo "PASS: Next.js build output exists."
 
       - name: Check live website pages
+        if: github.event_name != 'pull_request'
         shell: bash
         run: |
           set -u
@@ -61,6 +65,8 @@ jobs:
             "/elst"
             "/renovatie"
             "/schilderwerk"
+            "/stucwerk"
+            "/elektra"
             "/vloeren"
             "/badkamer-renovatie"
             "/isolatie"
@@ -106,6 +112,7 @@ jobs:
           echo "PASS: All live website checks passed."
 
       - name: Check page titles and meta descriptions
+        if: github.event_name != 'pull_request'
         shell: bash
         run: |
           python3 - <<'PY'
@@ -115,7 +122,7 @@ jobs:
 
           base = "https://www.krachtklusbedrijf-ms.nl"
           pages = [
-              "/", "/elst", "/renovatie", "/schilderwerk", "/vloeren",
+              "/", "/elst", "/renovatie", "/schilderwerk", "/stucwerk", "/elektra", "/vloeren",
               "/badkamer-renovatie", "/isolatie", "/zolder-renovatie",
               "/arnhem", "/nijmegen", "/bemmel", "/huissen",
               "/lent", "/oosterbeek", "/projecten"
@@ -192,4 +199,87 @@ jobs:
               sys.exit(1)
 
           print("PASS: All pages have titles and meta descriptions.")
+          PY
+
+      - name: Verify sitemap and canonical URLs in production build
+        shell: bash
+        run: |
+          set -e
+          npm run start -- --hostname 127.0.0.1 --port 3000 > /tmp/seo-next.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:3000/ > /dev/null; then break; fi
+            sleep 2
+          done
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from urllib.request import urlopen, Request
+          from urllib.parse import urlsplit
+          import xml.etree.ElementTree as ET
+
+          host = "https://www.krachtklusbedrijf-ms.nl"
+          local = "http://127.0.0.1:3000"
+
+          def fetch(path):
+              req = Request(local + path, headers={"User-Agent": "Googlebot"})
+              with urlopen(req, timeout=30) as response:
+                  assert response.status == 200 and response.geturl() == local + path, path
+                  return response.read().decode("utf-8")
+
+          class Metadata(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.canonicals = []
+                  self.descriptions = []
+                  self.title = ""
+                  self.in_title = False
+                  self.contact_nav_count = 0
+                  self.contact_links = set()
+                  self.in_contact_nav = False
+
+              def handle_starttag(self, tag, attrs):
+                  attrs = dict(attrs)
+                  if tag == "nav" and attrs.get("aria-label") == "Snel contact":
+                      self.contact_nav_count += 1
+                      self.in_contact_nav = True
+                  if tag == "a" and self.in_contact_nav:
+                      self.contact_links.add(attrs.get("href"))
+                  if tag == "link" and attrs.get("rel") == "canonical":
+                      self.canonicals.append(attrs.get("href"))
+                  if tag == "meta" and attrs.get("name") == "description":
+                      self.descriptions.append(attrs.get("content", ""))
+                  if tag == "title":
+                      self.in_title = True
+
+              def handle_endtag(self, tag):
+                  if tag == "nav":
+                      self.in_contact_nav = False
+                  if tag == "title":
+                      self.in_title = False
+
+              def handle_data(self, data):
+                  if self.in_title:
+                      self.title += data
+
+          sitemap = ET.fromstring(fetch("/sitemap.xml"))
+          urls = [node.text for node in sitemap.findall("{*}url/{*}loc")]
+          assert urls, "Empty sitemap"
+          assert len(set(urls)) == len(urls), "Duplicated sitemap URLs"
+          for url in urls:
+              parts = urlsplit(url)
+              assert parts.scheme == "https" and parts.netloc == "www.krachtklusbedrijf-ms.nl", url
+              path = parts.path or "/"
+              parser = Metadata()
+              parser.feed(fetch(path))
+              expected = host + path
+              accepted = [[expected], [host]] if path == "/" else [[expected]]
+              assert parser.canonicals in accepted, (url, parser.canonicals)
+              assert parser.title.strip(), f"Missing title: {url}"
+              assert any(d.strip() for d in parser.descriptions), f"Missing description: {url}"
+              assert parser.contact_nav_count == 1, (url, "Missing or duplicated quick contact nav")
+              assert {"tel:+31643680281", "https://wa.me/31643680281", "/#contact"}.issubset(parser.contact_links), (url, parser.contact_links)
+              print(f"PASS: {expected}")
+          assert host + "/sitemap.xml" in fetch("/robots.txt")
+          print(f"PASS: {len(urls)} sitemap pages, canonical URLs, titles, descriptions, contact links and robots")
           PY
