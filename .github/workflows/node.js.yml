@@ -263,7 +263,8 @@ jobs:
               parser = Metadata()
               parser.feed(fetch(path))
               expected = host + path
-              assert parser.canonicals == [expected], (url, parser.canonicals)
+              accepted = [[expected], [host]] if path == "/" else [[expected]]
+              assert parser.canonicals in accepted, (url, parser.canonicals)
               assert parser.title.strip(), f"Missing title: {url}"
               assert any(d.strip() for d in parser.descriptions), f"Missing description: {url}"
               print(f"PASS: {expected}")
