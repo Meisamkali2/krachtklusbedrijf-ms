@@ -1,14 +1,11 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "../lib/pageMetadata";
 import Link from "next/link";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Klusbedrijf in Oosterbeek",
-  description:
-    "Klusbedrijf in Oosterbeek voor renovatie, verbouwing, schilderwerk, vloeren, badkamerrenovatie, zolderrenovatie en isolatie. Vraag vrijblijvend een offerte aan.",
-  alternates: {
-    canonical: "https://www.krachtklusbedrijf-ms.nl/oosterbeek",
-  },
-};
+  description: "Klusbedrijf in Oosterbeek voor renovatie, verbouwing, schilderwerk, vloeren, badkamerrenovatie, zolderrenovatie en isolatie. Vraag vrijblijvend een offerte aan.",
+  path: "/oosterbeek",
+});
 
 const services = [
   {
