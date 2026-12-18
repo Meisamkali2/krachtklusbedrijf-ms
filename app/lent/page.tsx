@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "../lib/pageMetadata";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -6,14 +6,11 @@ import {
   Phone,
 } from "lucide-react";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Klusbedrijf in Lent",
-  description:
-    "Klusbedrijf in Lent voor renovatie, verbouwing, schilderwerk, vloeren, badkamerrenovatie, zolderrenovatie en isolatie. Vraag vrijblijvend een offerte aan.",
-  alternates: {
-    canonical: "https://www.krachtklusbedrijf-ms.nl/lent",
-  },
-};
+  description: "Klusbedrijf in Lent voor renovatie, verbouwing, schilderwerk, vloeren, badkamerrenovatie, zolderrenovatie en isolatie. Vraag vrijblijvend een offerte aan.",
+  path: "/lent",
+});
 
 const services = [
   {

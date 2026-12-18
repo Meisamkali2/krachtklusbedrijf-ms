@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import schema from "./schema";
 import GoogleAnalyticsConsent from "./components/GoogleAnalyticsConsent";
+import FloatingButtons from "./components/FloatingButtons";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://www.krachtklusbedrijf-ms.nl"),
 
   title: {
-    default: "Klusbedrijf in Gelderland | M.S. Kracht Klusbedrijf",
+    default: "Klusbedrijf uit Elst | M.S. Kracht Klusbedrijf",
     template: "%s | M.S. Kracht Klusbedrijf",
   },
 
@@ -40,15 +41,10 @@ export const metadata: Metadata = {
   creator: "M.S. Kracht Klusbedrijf",
   publisher: "M.S. Kracht Klusbedrijf",
 
-  alternates: {
-    canonical: "/",
-  },
-
   openGraph: {
     title: "M.S. Kracht Klusbedrijf",
     description:
       "Klusbedrijf voor renovatie, schilderwerk, vloeren, badkamers, isolatie en verbouwingen in heel Gelderland.",
-    url: "https://www.krachtklusbedrijf-ms.nl",
     siteName: "M.S. Kracht Klusbedrijf",
     locale: "nl_NL",
     type: "website",
@@ -103,6 +99,7 @@ export default function RootLayout({
         <GoogleAnalyticsConsent />
 
         {children}
+        <FloatingButtons />
       </body>
     </html>
   );

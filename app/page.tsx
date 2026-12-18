@@ -1,8 +1,9 @@
 import Image from "next/image";
+import Link from "next/link";
+import { pageMetadata } from "./lib/pageMetadata";
 import Header from "./components/Header";
 import Services from "./components/Services";
 import Projecten from "./components/Projecten";
-import FloatingButtons from "./components/FloatingButtons";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import BeforeAfterSlider from "./components/BeforeAfterSlider";
@@ -12,6 +13,13 @@ import WhyChooseUs from "./components/WhyChooseUs";
 import ServiceArea from "./components/ServiceArea";
 import GoogleReviews from "./components/GoogleReviews";
 import CallToAction from "./components/CallToAction";
+
+export const metadata = pageMetadata({
+  title: "Klusbedrijf Elst & Gelderland | M.S. Kracht Klusbedrijf",
+  description: "Klusbedrijf uit Elst voor renovatie, schilderwerk, stucwerk, badkamers en vloeren in Gelderland. Bekijk ons werk en vraag vrijblijvend een offerte aan.",
+  path: "/",
+  absoluteTitle: true,
+});
 
 export default function Home() {
   return (
@@ -43,7 +51,7 @@ export default function Home() {
               </p>
 
               <h1 className="text-4xl font-black leading-tight sm:text-5xl md:text-7xl">
-                Klusbedrijf in Gelderland voor renovatie en verbouwing
+                Klusbedrijf uit Elst voor renovatie en verbouwing in Gelderland
               </h1>
 
               <p className="mx-auto mt-5 max-w-3xl text-base leading-7 text-blue-50 md:text-2xl md:leading-10">
@@ -83,13 +91,13 @@ export default function Home() {
                 </div>
 
                 <span className="font-bold text-white">
-                  5.0 / 5 — 15+ Google Reviews
+                  5.0 / 5 — 17 Google Reviews
                 </span>
 
                 <span className="hidden text-white/40 sm:block">|</span>
 
                 <span className="text-sm text-blue-100">
-                  Gevestigd in Elst
+                  <Link href="/elst" className="font-semibold underline underline-offset-4">Klusbedrijf in Elst</Link>
                 </span>
               </div>
             </div>
@@ -148,8 +156,6 @@ export default function Home() {
 
         {/* CONTACT */}
         <Contact />
-
-        <FloatingButtons />
 
         <Footer />
       </main>

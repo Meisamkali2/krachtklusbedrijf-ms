@@ -9,7 +9,7 @@ const stats = [
   },
   {
     icon: Star,
-    value: "15+",
+    value: "17",
     label: "Google Reviews",
   },
   {

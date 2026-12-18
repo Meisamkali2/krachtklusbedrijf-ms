@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "../lib/pageMetadata";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -6,14 +6,11 @@ import {
   Phone,
 } from "lucide-react";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Klusbedrijf in Nijmegen",
-  description:
-    "Plannen voor een nieuwe badkamer, vloer of woningrenovatie in Nijmegen? Bekijk ons werk en vraag vrijblijvend een offerte aan bij M.S. Kracht Klusbedrijf.",
-  alternates: {
-    canonical: "https://www.krachtklusbedrijf-ms.nl/nijmegen",
-  },
-};
+  description: "Plannen voor een nieuwe badkamer, vloer of woningrenovatie in Nijmegen? Bekijk ons werk en vraag vrijblijvend een offerte aan bij M.S. Kracht Klusbedrijf.",
+  path: "/nijmegen",
+});
 
 const services = [
   {
@@ -366,6 +363,14 @@ export default function NijmegenPage() {
               <ArrowRight size={18} />
             </Link>
           </div>
+        </div>
+      </section>
+
+      <section className="bg-blue-50 px-6 py-12">
+        <div className="mx-auto max-w-5xl">
+          <h2 className="text-2xl font-bold text-slate-900">Zolderrenovatie in Nijmegen</h2>
+          <p className="mt-3 text-slate-700">Bekijk de foto’s van dit uitgevoerde project en bespreek uw eigen plannen met ons.</p>
+          <Link href="/projecten/zolderrenovatie" className="mt-4 inline-block font-semibold text-blue-700 underline">Bekijk zolderrenovatie in nijmegen</Link>
         </div>
       </section>
 
