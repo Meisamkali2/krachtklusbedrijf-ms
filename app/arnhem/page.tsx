@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "../lib/pageMetadata";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -6,14 +6,11 @@ import {
   Phone,
 } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Klusbedrijf in Arnhem",
-  description:
-    "Uw woning in Arnhem verbouwen of opknappen? Vanuit Elst helpen wij met renovatie, badkamers, schilderwerk en vloeren. Vraag vrijblijvend een offerte aan.",
-  alternates: {
-    canonical: "https://www.krachtklusbedrijf-ms.nl/arnhem",
-  },
-};
+export const metadata = pageMetadata({
+  title: "Klusbedrijf Arnhem | Renovatie & afwerking",
+  description: "Klusbedrijf nodig in Arnhem? Bekijk ons uitgevoerde vloerproject. Voor renovatie, schilderwerk, badkamers en vloeren: vraag vrijblijvend een offerte aan.",
+  path: "/arnhem",
+});
 
 const services = [
   {
@@ -297,6 +294,14 @@ export default function ArnhemPage() {
               <ArrowRight size={18} />
             </Link>
           </div>
+        </div>
+      </section>
+
+      <section className="bg-blue-50 px-6 py-12">
+        <div className="mx-auto max-w-5xl">
+          <h2 className="text-2xl font-bold text-slate-900">Vloerproject in Arnhem</h2>
+          <p className="mt-3 text-slate-700">Bekijk de foto’s van dit uitgevoerde project en bespreek uw eigen plannen met ons.</p>
+          <Link href="/projecten/vloerleggen" className="mt-4 inline-block font-semibold text-blue-700 underline">Bekijk vloerproject in arnhem</Link>
         </div>
       </section>
 
