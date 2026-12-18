@@ -1,16 +1,20 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "../lib/pageMetadata";
+import ServiceSchema from "../components/seo/ServiceSchema";
+import BreadcrumbSchema from "../components/seo/BreadcrumbSchema";
 import Link from "next/link";
 import Image from "next/image";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Stucwerk in Elst, Arnhem en Nijmegen",
   description: "Stucadoor gezocht? M.S. Kracht Klusbedrijf helpt met stucwerk en wand- en plafondafwerking in Elst en omgeving. Vraag vrijblijvend een offerte aan.",
-  alternates: { canonical: "https://www.krachtklusbedrijf-ms.nl/stucwerk" },
-};
+  path: "/stucwerk",
+});
 
 export default function StucwerkPage() {
   return (
     <main className="bg-white text-slate-900">
+      <ServiceSchema name="Stucwerk" description="Wand- en plafondafwerking in Elst en omgeving." url="https://www.krachtklusbedrijf-ms.nl/stucwerk" />
+      <BreadcrumbSchema items={[{ name: "Home", url: "https://www.krachtklusbedrijf-ms.nl/" }, { name: "Stucwerk", url: "https://www.krachtklusbedrijf-ms.nl/stucwerk" }]} />
       <section className="bg-slate-950 px-6 py-24 text-white">
         <div className="mx-auto max-w-5xl">
           <p className="font-bold text-blue-400">M.S. Kracht Klusbedrijf · Elst</p>
