@@ -42,6 +42,12 @@ export default async function ProjectPage({ params }: Props) {
   }
 
   const isGalleryProject = "gallery" in project;
+  const localPages: Record<string, string> = {
+    Elst: "/elst",
+    Arnhem: "/arnhem",
+    Nijmegen: "/nijmegen",
+  };
+  const localPage = "city" in project && typeof project.city === "string" ? localPages[project.city] : undefined;
 
   const projectIntro =
     project.slug === "stucwerk-schilderwerk"
@@ -453,6 +459,16 @@ export default async function ProjectPage({ params }: Props) {
                 </li>
               ))}
             </ul>
+          </div>
+        </section>
+      )}
+
+      {localPage && (
+        <section className="bg-white px-6 py-8">
+          <div className="mx-auto max-w-6xl">
+            <Link href={localPage} className="font-semibold text-blue-700 underline underline-offset-4">
+              Bekijk onze klus- en renovatiewerkzaamheden in deze plaats
+            </Link>
           </div>
         </section>
       )}
