@@ -20,9 +20,7 @@ export default function ServiceSchema({
         name,
         description,
         provider: {
-          "@type": "LocalBusiness",
-          name: "M.S. Kracht Klusbedrijf",
-          url: "https://www.krachtklusbedrijf-ms.nl",
+          "@id": "https://www.krachtklusbedrijf-ms.nl/#business",
         },
         areaServed: [
           "Elst",
