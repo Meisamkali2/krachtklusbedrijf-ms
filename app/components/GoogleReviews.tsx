@@ -61,7 +61,7 @@ export default function GoogleReviews() {
           </h3>
 
           <p className="mt-2 text-lg text-gray-500">
-            Gebaseerd op 15+ Google Reviews
+            Gebaseerd op 17 Google Reviews
           </p>
         </div>
 
@@ -86,7 +86,7 @@ export default function GoogleReviews() {
               </div>
 
               <p className="leading-8 text-gray-600">
-                &quot;{review.text}&quot;
+                {review.text}
               </p>
 
               <div className="mt-8 border-t border-slate-100 pt-6">
@@ -95,7 +95,7 @@ export default function GoogleReviews() {
                 </h3>
 
                 <p className="mt-1 text-sm text-gray-500">
-                  Klantreview
+                  Samenvatting klantreview
                 </p>
               </div>
             </div>
@@ -123,7 +123,7 @@ export default function GoogleReviews() {
             </a>
 
             <a
-              href="https://www.google.nl/search?sa=X&sca_esv=93dc2600446da91a&q=M.S.+Kracht+Klusbedrijf"
+              href="https://maps.google.com/maps?cid=13304597696887816761"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 rounded-xl border-2 border-white px-8 py-4 font-bold text-white transition duration-300 hover:bg-white hover:text-blue-700"
