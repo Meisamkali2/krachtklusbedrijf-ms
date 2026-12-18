@@ -31,9 +31,9 @@ const services = [
     href: "/stucwerk",
   },
   {
-    title: "Renovatie",
+    title: "Complete woningrenovatie",
     icon: Hammer,
-    text: "Renovatie en verbouwing van woningen, badkamers, keukens en andere ruimtes.",
+    text: "Complete woningrenovatie en verbouwing voor huiseigenaren, verhuurders en vastgoedbeheerders.",
     href: "/renovatie",
   },
   {
