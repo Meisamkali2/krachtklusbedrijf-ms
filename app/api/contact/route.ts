@@ -186,6 +186,18 @@ export async function POST(request: Request) {
       );
     }
 
+
+    // Isolated owner-only test. Regular enquiries keep the existing flow.
+    const aiOfficeTest = await handleAiOfficeTestQuote(email, message, apiKey);
+    if (aiOfficeTest) {
+      return NextResponse.json({
+        success: true,
+        message: aiOfficeTest.accepted
+          ? "Uw TEST-prijsindicatie is voorbereid en voor verzending aangeboden. Controleer uw e-mail en spamfolder."
+          : "Uw testaanvraag is ontvangen, maar de automatische prijsindicatie is niet verzonden.",
+      });
+    }
+
     /*
      * 2. Send confirmation email to the customer
      *
@@ -368,4 +380,88 @@ function projectPhotoExtension(bytes: Buffer) {
   }
 
   return null;
+}
+
+
+// TEST-only integration with the owner's private M.S. AI Office.
+// Set both server-side environment variables in the website host; never commit their values.
+// Requests from every other email and non-test messages continue the regular contact flow.
+async function handleAiOfficeTestQuote(
+  email: string,
+  message: string,
+  resendApiKey: string
+): Promise<{ accepted: boolean } | null> {
+  const testEmail = process.env.AI_OFFICE_TEST_EMAIL?.trim().toLowerCase();
+  const token = process.env.AI_OFFICE_SERVICE_TOKEN;
+  if (!testEmail || !token || email.trim().toLowerCase() !== testEmail) return null;
+  if (!/\bTEST OFFERTE\b/i.test(message) || !/\blaminaat\b/i.test(message)) return null;
+
+  // Explicit square metres only. Never infer a size or price from vague text.
+  const areaMatches = [...message.matchAll(/(\d{1,4}(?:[.,]\d{1,2})?)\s*(?:m\s*[²2]|vierkante\s*meters?)(?![a-z0-9])/gi)];
+  if (areaMatches.length !== 1) return null;
+  const area = Number(areaMatches[0][1].replace(",", "."));
+  if (!Number.isFinite(area) || area <= 0 || area > 1000) return null;
+  const pack = /\ball[- ]in\b|\binclusief\s+(?:alle\s+)?materialen?\b|\bincl\.?\s+(?:alle\s+)?materialen?\b/i.test(message) ? "all-in" : "labor";
+  const endpoint = "https://ms-kracht-ai-office.whiteloom2048.chatgpt.site/api/office";
+  const officeHeaders = {
+    "Content-Type": "application/json",
+    "OAI-Sites-Authorization": "Bearer " + token,
+  };
+
+  let draft: { id: string; email: string; subject: string; body: string; total: number };
+  try {
+    const response = await fetch(endpoint, {
+      method: "POST",
+      headers: officeHeaders,
+      body: JSON.stringify({ action: "quote_test", source: "website", email: testEmail, area, pack, city: "" }),
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!response.ok) return null;
+    draft = await response.json();
+    if (!draft.id || draft.email.toLowerCase() !== testEmail || !draft.subject.startsWith("TEST") ||
+        !draft.body || !Number.isFinite(draft.total)) return null;
+  } catch {
+    // The usual confirmation remains available if the private office is unreachable.
+    console.error("AI Office test quote unavailable");
+    return null;
+  }
+
+  let accepted = false;
+  try {
+    const mail = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: "Bearer " + resendApiKey,
+      },
+      body: JSON.stringify({
+        from: "M.S. Kracht Klusbedrijf <info@krachtklusbedrijf-ms.nl>",
+        to: [testEmail],
+        reply_to: "info@krachtklusbedrijf-ms.nl",
+        subject: draft.subject,
+        text: draft.body,
+      }),
+      signal: AbortSignal.timeout(10000),
+    });
+    if (mail.ok) {
+      const result: { id?: string } = await mail.json();
+      accepted = Boolean(result.id);
+    }
+  } catch {
+    console.error("AI Office test email provider call failed");
+  }
+
+  // Record provider acceptance/failure in the private office without sending again.
+  try {
+    const delivery = await fetch(endpoint, {
+      method: "POST",
+      headers: officeHeaders,
+      body: JSON.stringify({ action: "quote_delivery", id: draft.id, outcome: accepted ? "accepted" : "failed" }),
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!delivery.ok) console.error("AI Office test email outcome could not be recorded");
+  } catch {
+    console.error("AI Office test email outcome could not be recorded");
+  }
+  return { accepted };
 }
